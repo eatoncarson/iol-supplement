@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOL Drug Release: Supplement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, a journal supplement read on a phone at a poster session.
+   IDEA: the supplementary-material page of a journal article: one reading column, wide figures.
+   PICTURE: the eye-scale animation itself, first thing on screen.
+   COLOUR and TYPE: white / deep ink, poster teal as the one accent, drug orange only for drug. Spectral titles, Inter text.
+   LAYOUT: single column up to 760px, videos break out to 1100px, equations scroll sideways on narrow screens. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1116);--ink:light-dark(#15181c,#e8edf2);--mute:light-dark(#5a6470,#9aa7b4);--teal:light-dark(#1f6f8b,#6cc3df);--drug:light-dark(#c8620f,#f39a4a);--panel:light-dark(#eef4f8,#151d25);--rule:light-dark(#d9e2ea,#26313c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,34px);margin:0 0 .5em}
+.col{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+.wide{max-width:1100px;margin:0 auto;padding:0 max(3vw,12px)}
+.band{padding:clamp(28px,5vw,56px) 0;border-top:1px solid var(--rule)}
+.eq{overflow-x:auto;padding:6px 0;font-size:1.05em}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 18px;margin:14px 0}
+.note{color:var(--mute);font-size:14.5px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:clamp(22px,4vw,44px) 0 16px}
+.top h1{font-size:clamp(32px,5.4vw,50px)}
+.top p{margin:.6em 0 0;color:var(--mute);font-size:17px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
+.nav a{flex:none;color:var(--teal);text-decoration:none;font-weight:500;font-size:14.5px;border:1px solid var(--rule);border-radius:99px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+figure{margin:0}
+video{width:100%;display:block;border-radius:10px;background:#05070e;aspect-ratio:16/9}
+figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
+</style>
+<header class="col top">
+  <h1>Drug release from an intraocular lens: derivation and animations</h1>
+  <p>Supplement to the BENG 5020 Team 6 poster · Isabel Anderson, Cassandra Butler, Carson Eaton, C.J. Johnson · Utah State University</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
+  </nav>
+</header>
+
+<section class="wide" style="padding-bottom:28px">
+  <figure>
+    <video src="video1_eye_cutaway_KETO_26Y.mp4" poster="v1_poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
+    <figcaption><b>Animation 1.</b> Ketorolac leaving a drug-loaded 26Y lens over 7 days. Dot density follows our finite-difference model each frame (lens profile, aqueous level, flux into the vitreous). Dots are exaggerated; aqueous density is log-scaled and shown only while the drug is above its effective level (IC₅₀ = 0.045 µg/mL). It stays effective for 6.0 days.</figcaption>
+  </figure>
+</section>
+
+<section class="band" id="model"><div class="col">
+  <h2>The model: poster Equations 1–4</h2>
+  <p>Drug diffuses across the 0.6 mm lens (1D, because the lens is 10× wider than it is thick) into a well-mixed aqueous humor.</p>
+</div>
+<div class="wide" style="margin:6px auto 4px"><img src="fig_model.png" alt="1D model: vitreous, drug-loaded IOL with 21 nodes, aqueous humor and cornea; L = 0.6 mm, dx = 30 µm" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;padding:8px"></div>
+<div class="col">
+  <div class="eq">\[\frac{\partial C}{\partial t}=D_e\frac{\partial^2 C}{\partial x^2}+G \tag{1}\]</div>
+  <div class="eq">\[C(0,x)=K\,C_{load} \tag{2}\]</div>
+  <div class="eq">\[C(t,0)=0,\qquad C(t,L)=K\,C_{aq}(t) \tag{3}\]</div>
+  <div class="eq">\[\Delta t=\frac{dx^{2}}{2D_e} \tag{4}\]</div>
+  <p class="note">(1) Fick's 2nd law in the lens; G = 0 because the lens makes and uses no drug. (2) Lens soaked to equilibrium; the aqueous humor starts drug-free (the MFX validation run starts from a simulated 24 h soak). (3) The vitreous is a sink; the aqueous face is in partition equilibrium. (4) Largest stable time step for the explicit scheme; we used 0.15 × this. Values: poster Table 1.</p>
+  <p>C<sub>aq</sub>(t) in Eq. 3 comes from a drug balance on the aqueous humor (gain from the lens, loss through the cornea and by turnover):</p>
+  <div class="eq">\[V_{aq}\frac{dC_{aq}}{dt}=-A_l D_e\left.\frac{\partial C}{\partial x}\right|_{x=L}-(k_cA_c+q)\,C_{aq} \tag{A}\]</div>
+</div></section>
+
+<section class="band" id="derive"><div class="col">
+  <h2>Step 1: turn Fick's law into an update rule</h2>
+  <p>Split the lens into 20 intervals (21 nodes), dx = L/20 = 30 µm. Taylor-expand C about node j:</p>
+  <div class="eq">\[C_{j\pm1}=C_j\pm dx\,\frac{\partial C}{\partial x}+\frac{(dx)^2}{2}\frac{\partial^2 C}{\partial x^2}\pm\frac{(dx)^3}{6}\frac{\partial^3 C}{\partial x^3}+\ldots\]</div>
+  <p>Add the + and − versions (the odd terms cancel) and solve for the curvature. Use a forward step in time:</p>
+  <div class="eq">\[\frac{\partial^2 C}{\partial x^2}\approx\frac{C_{j+1}^{n}-2C_j^{n}+C_{j-1}^{n}}{(dx)^2}\ \ \big(\text{error}\sim dx^2\big),\qquad \frac{\partial C}{\partial t}\approx\frac{C_j^{n+1}-C_j^{n}}{\Delta t}\ \ \big(\text{error}\sim\Delta t\big)\]</div>
+  <p>Put both into Eq. 1 (G = 0) and solve for the new value at each interior node (j = 1 … 19):</p>
+  <div class="box eq">\[C_j^{n+1}=Fo\,C_{j+1}^{n}+(1-2Fo)\,C_j^{n}+Fo\,C_{j-1}^{n},\qquad Fo=\frac{D_e\,\Delta t}{(dx)^2}\]</div>
+  <p class="note">Each new value is a weighted average of the node and its two neighbours at the previous step: the explicit forward-time, central-space scheme.</p>
+</div></section>
+
+<section class="band" id="edges"><div class="col">
+  <h2>Step 2: edges and starting values at the nodes (Eqs. 2–3)</h2>
+  <p>The two edge nodes are reset every step. At the back face (j = 0) the vitreous carries drug away, so C₀ = 0. At the front face (j = N) the lens stays in partition equilibrium with the aqueous humor, so C<sub>N</sub> = K·C<sub>aq</sub>. At the start the lens holds K × 5 mg/mL everywhere inside and the aqueous humor holds none.</p>
+  <div class="eq">\[C_0^{n}=0,\qquad C_N^{n}=K\,C_{aq}^{n},\qquad C_j^{0}=K\,C_{load}\ \ (j=1,\ldots,N-1)\]</div>
+</div></section>
+
+<section class="band" id="aqueous"><div class="col">
+  <h2>Step 3: the aqueous humor (Eq. A), forward Euler</h2>
+  <div class="box eq">\[C_{aq}^{n+1}=C_{aq}^{n}+\frac{\Delta t}{V_{aq}}\left[A_lD_e\,\frac{C_{N-1}^{n}-C_N^{n}}{dx}-(k_cA_c+q)\,C_{aq}^{n}\right]\]</div>
+  <p><b>In:</b> flux out of the lens face, a backward difference of ∂C/∂x at x = L. <b>Out:</b> through the cornea (k<sub>c</sub>A<sub>c</sub>) and by aqueous turnover (q = 2.5 µL/min). Each step: flux from the old profile → update C<sub>aq</sub> → update interior lens nodes → reset the edges.</p>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:14px}
+</style>
+<section class="band" id="steps"><div class="col">
+  <h2>Step 4: choosing Δt and dx</h2>
+  <p>In the update rule, (1 − 2Fo) is the weight on the old value. If it goes negative, errors flip sign and grow every step, so</p>
+  <div class="eq">\[1-2Fo\geq0\quad\Longrightarrow\quad \Delta t\leq\frac{dx^2}{2D_e}\]</div>
+  <p>That limit is poster Eq. 4. We used Fo = 0.075 (0.15 × the limit) with dx = 30 µm:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Case</th><th>D<sub>e</sub> (m²/s)</th><th>Δt</th></tr></thead>
+    <tbody><tr><td>MFX–26Y</td><td>1.59 × 10⁻¹³</td><td>425 s</td></tr><tr><td>KETO–26Y</td><td>4.54 × 10⁻¹³</td><td>149 s</td></tr><tr><td>KETO–DEF50</td><td>3.43 × 10⁻¹²</td><td>19.7 s</td></tr></tbody>
+  </table></div>
+  <p><b>Is 21 nodes enough?</b> dx = L/20 is finer than the L/10 rule of thumb from class. Doubling to 41 nodes changed the time above the effective level by less than 0.1% (KETO–26Y 5.970 → 5.971 days; DEF50 1.153 days both). The early aqueous peak is more mesh-sensitive (KETO–26Y 39 → 43 µg/mL), so we treat peak values as approximate.</p>
+</div></section>
+
+<section class="band" id="molecular">
+  <div class="col"><h2>Molecular view: 26Y vs DEF50</h2>
+  <p>Same drug, same loading. DEF50's effective diffusivity is 7.6× higher, so its molecules escape far sooner.</p></div>
+  <div class="wide"><figure>
+    <video src="video2_molecular_KETO_26Y_vs_DEF50.mp4" poster="v2_poster.jpg" controls muted loop playsinline preload="metadata"></video>
+    <figcaption><b>Animation 2.</b> Each molecule random-walks with its lens's measured D<sub>e</sub>; the histogram of molecules tracks the dashed finite-difference profile. Ketorolac stays above its effective level 6.0 days with 26Y vs 1.2 days with DEF50. Schematic scale; polymer network density is illustrative.</figcaption>
+  </figure></div>
+</section>
+
+<style>
+pre{background:#0e1724;color:#e6edf3;border-radius:12px;padding:16px 18px;font:14px/1.55 ui-monospace,Consolas,monospace;margin:12px 0}
+.copy{font:500 14.5px Inter,sans-serif;color:var(--teal);background:none;border:1px solid var(--rule);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+</style>
+<section class="band" id="code"><div class="col">
+  <h2>The core of our Python solver</h2>
+  <button class="copy" id="copyBtn" type="button">Copy code</button>
+<pre id="code-text">dx = L / 20                         # 30 µm, 21 nodes
+dt = Fo * dx**2 / De                # Fo = 0.075 (stable for Fo &lt;= 0.5)
+C = np.full(21, K * C_load)         # Eq. 2: lens fully loaded
+C[0], Caq = 0.0, 0.0
+C[-1] = K * Caq
+
+for n in range(n_steps):
+    flux = A_l * De * (C[-2] - C[-1]) / dx                   # lens -> aqueous
+    Caq_new = Caq + dt / V_aq * (flux - (kc*A_c + q) * Caq)  # Eq. 4, Euler
+    C[1:-1] += Fo * (C[2:] - 2*C[1:-1] + C[:-2])             # Eq. 1, FTCS
+    Caq = Caq_new
+    C[0], C[-1] = 0.0, K * Caq                               # Eq. 3: edges</pre>
+</div></section>
+
+<section class="band" id="refs"><div class="col">
+  <h2>References</h2>
+  <ol>
+    <li>Pimenta AFR, Serro AP, Colaço R, Chauhan A. Drug delivery to the eye anterior chamber by intraocular lenses: an in vivo concentration estimation model. Eur J Pharm Biopharm. 2018;133:63–69. (Model, parameters, effective levels, Fig. 3A data.)</li>
+    <li>Kleinmann G, et al. Hydrophilic acrylic intraocular lens as a drug-delivery system for fourth-generation fluoroquinolones. J Cataract Refract Surg. 2006;32(10):1717–1721. (Rabbit MFX data.)</li>
+    <li>Crank J. The Mathematics of Diffusion. 2nd ed. Oxford: Clarendon Press; 1975.</li>
+  </ol>
+  <p class="note">Animations: scenes rendered in Blender (Cycles); drug positions computed in Python from our finite-difference model.</p>
+</div></section>
+
+<script>
+window.MathJax={tex:{tags:'none'},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>
+{
+  const btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('code-text').textContent); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select the code to copy'; }
+    setTimeout(() => { btn.textContent = 'Copy code'; }, 1800);
+  });
+}
+</script>
+</body>
+</html>
