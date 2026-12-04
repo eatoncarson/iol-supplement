@@ -52,7 +52,7 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
 <section class="wide" style="padding-bottom:28px">
   <figure>
     <video src="video1_eye_cutaway_KETO_26Y.mp4" poster="v1_poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
-    <figcaption><b>Animation 1.</b> Ketorolac leaving a drug-loaded 26Y lens over 7 days. Dot density follows our finite-difference model each frame (lens profile, aqueous level, flux into the vitreous). Dots are exaggerated; aqueous density is log-scaled and shown only while the drug is above its effective level (IC₅₀ = 0.045 µg/mL). It stays effective for 6.0 days.</figcaption>
+    <figcaption><b>Animation 1.</b> Ketorolac leaving a drug-loaded 26Y lens over 7 days. Dot density follows our finite-difference model each frame (lens profile, aqueous level, flux into the vitreous). Dots are exaggerated; aqueous density is log-scaled and shown only while the drug is above its effective level (IC₅₀ = 0.045 µg/mL). It stays effective for 6.0 days. <b>Illustrative, not a measurement:</b> the timing and relative amounts follow our model, but the eye geometry, dot motion and the stream into the vitreous are schematic.</figcaption>
   </figure>
 </section>
 
@@ -117,7 +117,7 @@ th{font-weight:600;color:var(--mute);font-size:14px}
   <p>Same drug, same loading. DEF50's effective diffusivity is 7.6× higher, so its molecules escape far sooner.</p></div>
   <div class="wide"><figure>
     <video src="video2_molecular_KETO_26Y_vs_DEF50.mp4" poster="v2_poster.jpg" controls muted loop playsinline preload="metadata"></video>
-    <figcaption><b>Animation 2.</b> Each molecule random-walks with its lens's measured D<sub>e</sub>; the histogram of molecules tracks the dashed finite-difference profile. Ketorolac stays above its effective level 6.0 days with 26Y vs 1.2 days with DEF50. Schematic scale; polymer network density is illustrative.</figcaption>
+    <figcaption><b>Animation 2.</b> Each molecule random-walks with its lens's measured D<sub>e</sub>; the histogram of molecules tracks the dashed finite-difference profile. Ketorolac stays above its effective level 6.0 days with 26Y vs 1.2 days with DEF50. Schematic scale; polymer network density is illustrative. The molecule counts track the model; molecule size and the polymer network are drawn for clarity, not to scale.</figcaption>
   </figure></div>
 </section>
 
@@ -150,7 +150,7 @@ for n in range(n_steps):
     <li>Kleinmann G, et al. Hydrophilic acrylic intraocular lens as a drug-delivery system for fourth-generation fluoroquinolones. J Cataract Refract Surg. 2006;32(10):1717–1721. (Rabbit MFX data.)</li>
     <li>Crank J. The Mathematics of Diffusion. 2nd ed. Oxford: Clarendon Press; 1975.</li>
   </ol>
-  <p class="note">Animations: scenes rendered in Blender (Cycles); drug positions computed in Python from our finite-difference model.</p>
+  <p class="note">Animations were generated with AI assistance (Claude Opus 5.5, high effort, and Claude Fable 5.2, medium effort): scenes rendered in Blender (Cycles), with drug positions computed in Python from our finite-difference model. Animation 1 is illustrative; Animation 2 follows the model's molecule counts.</p>
 </div></section>
 
 <script>
