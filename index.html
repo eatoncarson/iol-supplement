@@ -45,7 +45,7 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
   <h1>Drug release from an intraocular lens: derivation and animations</h1>
   <p>This page goes with our BENG 5020 poster (Team 6: Isabel Anderson, Cassandra Butler, Carson Eaton and C.J. Johnson, Utah State University).</p>
   <nav class="nav" aria-label="Sections">
-    <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#profiles">Lens profiles</a><a href="#design">Design</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
+    <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#profiles">Lens profiles</a><a href="#design">Design</a><a href="#limits">Limitations</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
   </nav>
 </header>
 
@@ -142,6 +142,16 @@ th{font-weight:600;color:var(--mute);font-size:14px}
     <tbody><tr><td>None (as tested)</td><td>6.0</td></tr><tr><td>2× <i>K</i> or 2× drug loading</td><td>6.6</td></tr><tr><td>1.5× thicker (0.9 mm)</td><td>12.5</td></tr><tr><td>3× lower D<sub>e</sub> (e.g., vitamin E barrier)</td><td>14.7</td></tr><tr><td>Drug‑impermeable back face (no flux to the vitreous)</td><td>21.1</td></tr></tbody>
   </table></div>
   <p class="note">More drug (higher <i>K</i> or loading) barely helps, because the extra drug comes out at the same rate and only adds a little time at the end. A slower or longer path (lower D<sub>e</sub>, a thicker lens) or sealing the back face so all the drug goes forward makes a much bigger difference. For the sealed back we set the flux at x = 0 to zero instead of C = 0.</p>
+</div></section>
+
+<section class="band" id="limits"><div class="col">
+  <h2>Limitations</h2>
+  <ul>
+    <li>D<sub>e</sub> and <i>K</i> belong to a drug–lens pair, so they have to be measured (fit to release data) for every new drug and lens material.</li>
+    <li>We could only check the model against animal data for one drug, moxifloxacin in rabbits. The ketorolac results are predictions.</li>
+    <li>Clearance through the cornea and aqueous turnover are held constant, even though they can change right after surgery.</li>
+    <li>The model is 1D. It ignores the lens edges and curvature, which is reasonable because the lens is about 10× wider than it is thick.</li>
+  </ul>
 </div></section>
 
 <section class="band" id="molecular">
