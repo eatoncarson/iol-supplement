@@ -45,7 +45,7 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
   <h1>Drug release from an intraocular lens: derivation and animations</h1>
   <p>This page goes with our BENG 5020 poster (Team 6: Isabel Anderson, Cassandra Butler, Carson Eaton and C.J. Johnson, Utah State University).</p>
   <nav class="nav" aria-label="Sections">
-    <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#profiles">Lens profiles</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
+    <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#profiles">Lens profiles</a><a href="#design">Design</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
   </nav>
 </header>
 
@@ -131,6 +131,19 @@ th{font-weight:600;color:var(--mute);font-size:14px}
   <figcaption><b>Lens profiles.</b> Simulated ketorolac across the 26Y lens (vitreous side on the left, aqueous side on the right).</figcaption></figure></div>
 </section>
 
+<section class="band" id="design"><div class="col">
+  <h2>How long could it last? (poster Fig. 5 and Table 2)</h2>
+  <p>We reran the KETO‑26Y model while changing one thing at a time and recorded how many days ketorolac stayed above its IC₅₀. Lowering D<sub>e</sub> helps the most. Ketorolac lasts 2 weeks at D<sub>e</sub> ≈ 1.6 × 10⁻¹³ m²/s, about 3× lower than in 26Y.</p>
+</div>
+<div class="wide" style="margin:6px auto 4px"><img src="fig_de_design.png" alt="Days ketorolac stays above IC50 versus effective diffusivity; 2-week De is about 1.6e-13 m2/s" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px"></div>
+<div class="col">
+  <div class="scroll"><table>
+    <thead><tr><th>Change to the 26Y lens</th><th>Days above IC₅₀</th></tr></thead>
+    <tbody><tr><td>None (as tested)</td><td>6.0</td></tr><tr><td>2× <i>K</i> or 2× drug loading</td><td>6.6</td></tr><tr><td>1.5× thicker (0.9 mm)</td><td>12.5</td></tr><tr><td>3× lower D<sub>e</sub> (e.g., vitamin E barrier)</td><td>14.7</td></tr><tr><td>Drug‑impermeable back face (no flux to the vitreous)</td><td>21.1</td></tr></tbody>
+  </table></div>
+  <p class="note">More drug (higher <i>K</i> or loading) barely helps, because the extra drug comes out at the same rate and only adds a little time at the end. A slower or longer path (lower D<sub>e</sub>, a thicker lens) or sealing the back face so all the drug goes forward makes a much bigger difference. For the sealed back we set the flux at x = 0 to zero instead of C = 0.</p>
+</div></section>
+
 <section class="band" id="molecular">
   <div class="col"><h2>Molecular view: 26Y vs. DEF50</h2>
   <p>Same drug and same loading, but DEF50's effective diffusivity is 7.6 times higher, so the drug gets out much faster.</p></div>
@@ -167,6 +180,8 @@ for n in range(n_steps):
   <ol>
     <li>Pimenta AFR, Serro AP, Colaço R, Chauhan A. Drug delivery to the eye anterior chamber by intraocular lenses: an in vivo concentration estimation model. Eur J Pharm Biopharm. 2018;133:63–69. (Model, parameters, effective levels, Fig. 3A data.)</li>
     <li>ACULAR (ketorolac tromethamine ophthalmic solution) 0.5%, prescribing information. Allergan; 2025. (Eye-drop dosing.)</li>
+    <li>Topete A, Serro AP, Saramago B. Dual drug delivery from intraocular lens material for prophylaxis of endophthalmitis in cataract surgery. Int J Pharm. 2019;558:43–52. (Moxifloxacin + ketorolac co-loaded in CI26Y; predicted ≥16 days of ketorolac activity.)</li>
+    <li>Peng CC, Kim J, Chauhan A. Extended delivery of hydrophilic drugs from silicone-hydrogel contact lenses containing vitamin E diffusion barriers. Biomaterials. 2010;31(14):4032–4047. (Vitamin E barriers lower drug diffusivity.)</li>
     <li>Kleinmann G, et al. Hydrophilic acrylic intraocular lens as a drug-delivery system for fourth-generation fluoroquinolones. J Cataract Refract Surg. 2006;32(10):1717–1721. (Rabbit MFX data.)</li>
     <li>Crank J. The Mathematics of Diffusion. 2nd ed. Oxford: Clarendon Press; 1975.</li>
   </ol>
