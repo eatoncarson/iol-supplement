@@ -43,7 +43,7 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
 </style>
 <header class="col top">
   <h1>Drug release from an intraocular lens: derivation and animations</h1>
-  <p>Supplement to the BENG 5020 Team 6 poster · Isabel Anderson, Cassandra Butler, Carson Eaton, C.J. Johnson · Utah State University</p>
+  <p>This page goes with our BENG 5020 poster (Team 6: Isabel Anderson, Cassandra Butler, Carson Eaton and C.J. Johnson, Utah State University).</p>
   <nav class="nav" aria-label="Sections">
     <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
   </nav>
@@ -52,13 +52,13 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
 <section class="wide" style="padding-bottom:28px">
   <figure>
     <video src="video1_eye_cutaway_KETO_26Y.mp4" poster="v1_poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
-    <figcaption><b>Animation 1.</b> Ketorolac leaving a drug-loaded 26Y lens over 7 days. Dot density follows our finite-difference model each frame (lens profile, aqueous level, flux into the vitreous). Dots are exaggerated; aqueous density is log-scaled and shown only while the drug is above its effective level (IC₅₀ = 0.045 µg/mL). It stays effective for 6.0 days. <b>Illustrative, not a measurement:</b> the timing and relative amounts follow our model, but the eye geometry, dot motion and the stream into the vitreous are schematic.</figcaption>
+    <figcaption><b>Animation 1.</b> Ketorolac leaving a drug-loaded 26Y lens over 7 days. The amount of drug in the lens and in the aqueous humor comes from our finite-difference model, but the picture itself is just an illustration. The eye isn't drawn to scale, the dots are exaggerated, and the drug streaming into the vitreous is only there to show the idea. Dots in the aqueous humor only show up while the drug is above its effective level (IC₅₀ = 0.045 µg/mL), which lasts about 6 days.</figcaption>
   </figure>
 </section>
 
 <section class="band" id="model"><div class="col">
   <h2>The model: poster Equations 1–4</h2>
-  <p>Drug diffuses across the 0.6 mm lens (1D, because the lens is 10× wider than it is thick) into a well-mixed aqueous humor.</p>
+  <p>We modeled the drug moving across the 0.6 mm lens in one dimension. That works because the lens is about 10 times wider than it is thick, so very little drug leaves through the edges. The drug ends up in the aqueous humor, which we treat as well mixed.</p>
 </div>
 <div class="wide" style="margin:6px auto 4px"><img src="fig_model.png" alt="1D model: vitreous, drug-loaded IOL with 21 nodes, aqueous humor and cornea; L = 0.6 mm, dx = 30 µm" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;padding:8px"></div>
 <div class="col">
@@ -66,32 +66,32 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
   <div class="eq">\[C(0,x)=K\,C_{load} \tag{2}\]</div>
   <div class="eq">\[C(t,0)=0,\qquad C(t,L)=K\,C_{aq}(t) \tag{3}\]</div>
   <div class="eq">\[\Delta t=\frac{dx^{2}}{2D_e} \tag{4}\]</div>
-  <p class="note">(1) Fick's 2nd law in the lens; G = 0 because the lens makes and uses no drug. (2) Lens soaked to equilibrium; the aqueous humor starts drug-free (the MFX validation run starts from a simulated 24 h soak). (3) The vitreous is a sink; the aqueous face is in partition equilibrium. (4) Largest stable time step for the explicit scheme; we used 0.15 × this. Values: poster Table 1.</p>
-  <p>C<sub>aq</sub>(t) in Eq. 3 comes from a drug balance on the aqueous humor (gain from the lens, loss through the cornea and by turnover):</p>
+  <p class="note">Eq. 1 is Fick's second law. G is 0 because the lens doesn't make or use up any drug. Eq. 2 says the lens starts soaked to equilibrium and the aqueous humor starts with no drug. (For the MFX check against the rabbit data, we started from a simulated 24-hour soak instead.) Eq. 3 treats the vitreous as a sink and keeps the front of the lens in equilibrium with the aqueous humor. Eq. 4 is the biggest time step that keeps the method stable, and we used 15% of it. The parameter values are in Table 1 on the poster.</p>
+  <p>The C<sub>aq</sub>(t) in Eq. 3 comes from a drug balance on the aqueous humor. Drug comes in from the lens and leaves through the cornea and with the normal turnover of fluid:</p>
   <div class="eq">\[V_{aq}\frac{dC_{aq}}{dt}=-A_l D_e\left.\frac{\partial C}{\partial x}\right|_{x=L}-(k_cA_c+q)\,C_{aq} \tag{A}\]</div>
 </div></section>
 
 <section class="band" id="derive"><div class="col">
-  <h2>Step 1: turn Fick's law into an update rule</h2>
-  <p>Split the lens into 20 intervals (21 nodes), dx = L/20 = 30 µm. Taylor-expand C about node j:</p>
+  <h2>Step 1: Turning Fick's law into an update rule</h2>
+  <p>We split the lens into 20 equal pieces, which gives 21 nodes spaced dx = L/20 = 30 µm apart. Then we Taylor-expanded C around node j:</p>
   <div class="eq">\[C_{j\pm1}=C_j\pm dx\,\frac{\partial C}{\partial x}+\frac{(dx)^2}{2}\frac{\partial^2 C}{\partial x^2}\pm\frac{(dx)^3}{6}\frac{\partial^3 C}{\partial x^3}+\ldots\]</div>
-  <p>Add the + and − versions (the odd terms cancel) and solve for the curvature. Use a forward step in time:</p>
+  <p>Adding the + and − versions cancels the odd terms, so we can solve for the second derivative. For time, we used a simple forward step:</p>
   <div class="eq">\[\frac{\partial^2 C}{\partial x^2}\approx\frac{C_{j+1}^{n}-2C_j^{n}+C_{j-1}^{n}}{(dx)^2}\ \ \big(\text{error}\sim dx^2\big),\qquad \frac{\partial C}{\partial t}\approx\frac{C_j^{n+1}-C_j^{n}}{\Delta t}\ \ \big(\text{error}\sim\Delta t\big)\]</div>
-  <p>Put both into Eq. 1 (G = 0) and solve for the new value at each interior node (j = 1 … 19):</p>
+  <p>Plugging both into Eq. 1 (with G = 0) and solving for the new value gives the update for each inside node (j = 1 to 19):</p>
   <div class="box eq">\[C_j^{n+1}=Fo\,C_{j+1}^{n}+(1-2Fo)\,C_j^{n}+Fo\,C_{j-1}^{n},\qquad Fo=\frac{D_e\,\Delta t}{(dx)^2}\]</div>
-  <p class="note">Each new value is a weighted average of the node and its two neighbours at the previous step: the explicit forward-time, central-space scheme.</p>
+  <p class="note">So each new value is a weighted average of that node and its two neighbors from the step before. This is the explicit forward-time, central-space method we used in class.</p>
 </div></section>
 
 <section class="band" id="edges"><div class="col">
-  <h2>Step 2: edges and starting values at the nodes (Eqs. 2–3)</h2>
-  <p>The two edge nodes are reset every step. At the back face (j = 0) the vitreous carries drug away, so C₀ = 0. At the front face (j = N) the lens stays in partition equilibrium with the aqueous humor, so C<sub>N</sub> = K·C<sub>aq</sub>. At the start the lens holds K × 5 mg/mL everywhere inside and the aqueous humor holds none.</p>
+  <h2>Step 2: The edges and the starting values</h2>
+  <p>The two edge nodes get reset every time step. At the back of the lens (j = 0), the vitreous carries drug away, so C₀ = 0. At the front (j = N), the lens stays in equilibrium with the aqueous humor, so C<sub>N</sub> = K·C<sub>aq</sub>. At time zero, every inside node holds K × 5 mg/mL and the aqueous humor has no drug. Written at the nodes, Eqs. 2 and 3 become:</p>
   <div class="eq">\[C_0^{n}=0,\qquad C_N^{n}=K\,C_{aq}^{n},\qquad C_j^{0}=K\,C_{load}\ \ (j=1,\ldots,N-1)\]</div>
 </div></section>
 
 <section class="band" id="aqueous"><div class="col">
-  <h2>Step 3: the aqueous humor (Eq. A), forward Euler</h2>
+  <h2>Step 3: The aqueous humor (Eq. A), using forward Euler</h2>
   <div class="box eq">\[C_{aq}^{n+1}=C_{aq}^{n}+\frac{\Delta t}{V_{aq}}\left[A_lD_e\,\frac{C_{N-1}^{n}-C_N^{n}}{dx}-(k_cA_c+q)\,C_{aq}^{n}\right]\]</div>
-  <p><b>In:</b> flux out of the lens face, a backward difference of ∂C/∂x at x = L. <b>Out:</b> through the cornea (k<sub>c</sub>A<sub>c</sub>) and by aqueous turnover (q = 2.5 µL/min). Each step: flux from the old profile → update C<sub>aq</sub> → update interior lens nodes → reset the edges.</p>
+  <p>Drug comes in through the front face of the lens, which we get from a backward difference of ∂C/∂x at x = L. It leaves through the cornea (k<sub>c</sub>A<sub>c</sub>) and with aqueous turnover (q = 2.5 µL/min). Each time step goes in this order: find the flux from the old profile, update C<sub>aq</sub>, update the inside lens nodes, then reset the edges.</p>
 </div></section>
 
 <style>
@@ -101,23 +101,23 @@ th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--mute);font-size:14px}
 </style>
 <section class="band" id="steps"><div class="col">
-  <h2>Step 4: choosing Δt and dx</h2>
-  <p>In the update rule, (1 − 2Fo) is the weight on the old value. If it goes negative, errors flip sign and grow every step, so</p>
+  <h2>Step 4: Picking Δt and dx</h2>
+  <p>In the update rule, (1 − 2Fo) multiplies the old value. If that number goes negative, small errors flip sign and get bigger every step, so we need</p>
   <div class="eq">\[1-2Fo\geq0\quad\Longrightarrow\quad \Delta t\leq\frac{dx^2}{2D_e}\]</div>
-  <p>That limit is poster Eq. 4. We used Fo = 0.075 (0.15 × the limit) with dx = 30 µm:</p>
+  <p>That limit is Eq. 4 on the poster. We used Fo = 0.075, which is 15% of the limit, with dx = 30 µm:</p>
   <div class="scroll"><table>
     <thead><tr><th>Case</th><th>D<sub>e</sub> (m²/s)</th><th>Δt</th></tr></thead>
     <tbody><tr><td>MFX–26Y</td><td>1.59 × 10⁻¹³</td><td>425 s</td></tr><tr><td>KETO–26Y</td><td>4.54 × 10⁻¹³</td><td>149 s</td></tr><tr><td>KETO–DEF50</td><td>3.43 × 10⁻¹²</td><td>19.7 s</td></tr></tbody>
   </table></div>
-  <p><b>Is 21 nodes enough?</b> dx = L/20 is finer than the L/10 rule of thumb from class. Doubling to 41 nodes changed the time above the effective level by less than 0.1% (KETO–26Y 5.970 → 5.971 days; DEF50 1.153 days both). The early aqueous peak is more mesh-sensitive (KETO–26Y 39 → 43 µg/mL), so we treat peak values as approximate.</p>
+  <p><b>Are 21 nodes enough?</b> A spacing of L/20 is finer than the L/10 rule of thumb from class. When we doubled to 41 nodes, the time above the effective level barely changed (5.970 vs. 5.971 days for KETO–26Y, and 1.153 days both ways for DEF50). The early peak in the aqueous humor moved more (39 to 43 µg/mL for KETO–26Y), so we treat our peak values as approximate.</p>
 </div></section>
 
 <section class="band" id="molecular">
-  <div class="col"><h2>Molecular view: 26Y vs DEF50</h2>
-  <p>Same drug, same loading. DEF50's effective diffusivity is 7.6× higher, so its molecules escape far sooner.</p></div>
+  <div class="col"><h2>Molecular view: 26Y vs. DEF50</h2>
+  <p>Same drug and same loading, but DEF50's effective diffusivity is 7.6 times higher, so the drug gets out much faster.</p></div>
   <div class="wide"><figure>
     <video src="video2_molecular_KETO_26Y_vs_DEF50.mp4" poster="v2_poster.jpg" controls muted loop playsinline preload="metadata"></video>
-    <figcaption><b>Animation 2.</b> Each molecule random-walks with its lens's measured D<sub>e</sub>; the histogram of molecules tracks the dashed finite-difference profile. Ketorolac stays above its effective level 6.0 days with 26Y vs 1.2 days with DEF50. Schematic scale; polymer network density is illustrative. The molecule counts track the model; molecule size and the polymer network are drawn for clarity, not to scale.</figcaption>
+    <figcaption><b>Animation 2.</b> Each molecule moves randomly at the speed set by its lens's measured D<sub>e</sub>. The bars count the molecules still in the lens, and they line up with the dashed line from our finite-difference model. Ketorolac stays above its effective level for about 6 days in 26Y but only about 1.2 days in DEF50. The molecule sizes and the polymer network are drawn for clarity and aren't to scale.</figcaption>
   </figure></div>
 </section>
 
@@ -127,7 +127,7 @@ pre{background:#0e1724;color:#e6edf3;border-radius:12px;padding:16px 18px;font:1
 .copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 </style>
 <section class="band" id="code"><div class="col">
-  <h2>The core of our Python solver</h2>
+  <h2>The main loop of our Python code</h2>
   <button class="copy" id="copyBtn" type="button">Copy code</button>
 <pre id="code-text">dx = L / 20                         # 30 µm, 21 nodes
 dt = Fo * dx**2 / De                # Fo = 0.075 (stable for Fo &lt;= 0.5)
@@ -137,7 +137,7 @@ C[-1] = K * Caq
 
 for n in range(n_steps):
     flux = A_l * De * (C[-2] - C[-1]) / dx                   # lens -> aqueous
-    Caq_new = Caq + dt / V_aq * (flux - (kc*A_c + q) * Caq)  # Eq. 4, Euler
+    Caq_new = Caq + dt / V_aq * (flux - (kc*A_c + q) * Caq)  # Eq. A, Euler
     C[1:-1] += Fo * (C[2:] - 2*C[1:-1] + C[:-2])             # Eq. 1, FTCS
     Caq = Caq_new
     C[0], C[-1] = 0.0, K * Caq                               # Eq. 3: edges</pre>
@@ -150,7 +150,7 @@ for n in range(n_steps):
     <li>Kleinmann G, et al. Hydrophilic acrylic intraocular lens as a drug-delivery system for fourth-generation fluoroquinolones. J Cataract Refract Surg. 2006;32(10):1717–1721. (Rabbit MFX data.)</li>
     <li>Crank J. The Mathematics of Diffusion. 2nd ed. Oxford: Clarendon Press; 1975.</li>
   </ol>
-  <p class="note">Animations were generated with AI assistance (Claude Opus 5.5, high effort, and Claude Fable 5.2, medium effort): scenes rendered in Blender (Cycles), with drug positions computed in Python from our finite-difference model. Animation 1 is illustrative; Animation 2 follows the model's molecule counts.</p>
+  <p class="note">We made the animations with help from AI (Claude Opus 5.5 on high effort and Claude Fable 5.2 on medium effort). The scenes were rendered in Blender, and the drug positions were calculated in Python from our model. Animation 1 is mainly for illustration, while Animation 2 follows the model's numbers.</p>
 </div></section>
 
 <script>
