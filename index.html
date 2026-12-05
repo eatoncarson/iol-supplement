@@ -45,7 +45,7 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
   <h1>Drug release from an intraocular lens: derivation and animations</h1>
   <p>This page goes with our BENG 5020 poster (Team 6: Isabel Anderson, Cassandra Butler, Carson Eaton and C.J. Johnson, Utah State University).</p>
   <nav class="nav" aria-label="Sections">
-    <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
+    <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#profiles">Lens profiles</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
   </nav>
 </header>
 
@@ -66,9 +66,20 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
   <div class="eq">\[C(0,x)=K\,C_{load} \tag{2}\]</div>
   <div class="eq">\[C(t,0)=0,\qquad C(t,L)=K\,C_{aq}(t) \tag{3}\]</div>
   <div class="eq">\[\Delta t=\frac{dx^{2}}{2D_e} \tag{4}\]</div>
-  <p class="note">Eq. 1 is Fick's second law. G is 0 because the lens doesn't make or use up any drug. Eq. 2 says the lens starts soaked to equilibrium and the aqueous humor starts with no drug. (For the MFX check against the rabbit data, we started from a simulated 24-hour soak instead.) Eq. 3 treats the vitreous as a sink and keeps the front of the lens in equilibrium with the aqueous humor. Eq. 4 is the biggest time step that keeps the method stable, and we used 15% of it. The parameter values are in Table 1 on the poster.</p>
+  <p class="note">Eq. 1 is Fick's second law. G is 0 because the lens doesn't make or use up any drug. Eq. 2 says the lens starts soaked to equilibrium and the aqueous humor starts with no drug. (For the MFX check against the rabbit data, we started from a simulated 24-hour soak instead.) Eq. 3 treats the vitreous as a sink and keeps the front of the lens in equilibrium with the aqueous humor. Eq. 4 is the biggest time step that keeps the method stable, and we used 15% of it. The parameter values are in Table 1 below.</p>
   <p>The C<sub>aq</sub>(t) in Eq. 3 comes from a drug balance on the aqueous humor. Drug comes in from the lens and leaves through the cornea and with the normal turnover of fluid:</p>
   <div class="eq">\[V_{aq}\frac{dC_{aq}}{dt}=-A_l D_e\left.\frac{\partial C}{\partial x}\right|_{x=L}-(k_cA_c+q)\,C_{aq} \tag{A}\]</div>
+  <h3 id="table1" style="margin-top:22px">Table 1. Parameters for each case (Pimenta et al.)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Parameter</th><th>MFX–26Y</th><th>KETO–26Y</th><th>KETO–DEF50</th></tr></thead>
+    <tbody>
+      <tr><td><i>K</i>, partition coefficient (–)</td><td>1.88</td><td>2.89</td><td>3.14</td></tr>
+      <tr><td><i>D<sub>e</sub></i>, effective diffusivity (m²/s)</td><td>1.59 × 10⁻¹³</td><td>4.54 × 10⁻¹³</td><td>3.43 × 10⁻¹²</td></tr>
+      <tr><td><i>k<sub>c</sub></i>, corneal permeability (m/s)</td><td>1.58 × 10⁻⁸</td><td>5.31 × 10⁻⁸</td><td>5.31 × 10⁻⁸</td></tr>
+      <tr><td>Δt, time step (s)</td><td>425</td><td>149</td><td>19.7</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Same for every case: L = 0.6 mm, A<sub>l</sub> = 28.3 mm², V<sub>aq</sub> = 0.25 mL, A<sub>c</sub> = 1.3 cm², q = 2.5 µL/min, C<sub>load</sub> = 5 mg/mL. Effective levels: 0.06 µg/mL for MFX (MIC) and 0.045 µg/mL for ketorolac (IC₅₀).</p>
 </div></section>
 
 <section class="band" id="derive"><div class="col">
@@ -112,6 +123,14 @@ th{font-weight:600;color:var(--mute);font-size:14px}
   <p><b>Are 21 nodes enough?</b> A spacing of L/20 is finer than the L/10 rule of thumb from class. When we doubled to 41 nodes, the time above the effective level barely changed (5.970 vs. 5.971 days for KETO–26Y, and 1.153 days both ways for DEF50). The early peak in the aqueous humor moved more (39 to 43 µg/mL for KETO–26Y), so we treat our peak values as approximate.</p>
 </div></section>
 
+<section class="band" id="profiles"><div class="col">
+  <h2>What the code computes inside the lens</h2>
+  <p>Each dot is one of the 21 nodes from our finite-difference grid. The lens starts evenly loaded at <i>K</i>·C<sub>load</sub> = 14.45 mg/mL. Drug leaves from both faces first, since the vitreous side is a sink and the aqueous side tracks the low drug level in the aqueous humor, so the center holds on to drug the longest. By 1 day the center is down to about 6 mg/mL, and by 3 days the lens is nearly empty.</p>
+</div>
+<div class="wide" style="margin:6px auto 4px"><figure><img src="fig_lens_profiles.png" alt="Ketorolac concentration across the 26Y lens at 0 h, 6 h, 1 day and 3 days" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;padding:8px">
+  <figcaption><b>Lens profiles.</b> Simulated ketorolac across the 26Y lens (vitreous side on the left, aqueous side on the right).</figcaption></figure></div>
+</section>
+
 <section class="band" id="molecular">
   <div class="col"><h2>Molecular view: 26Y vs. DEF50</h2>
   <p>Same drug and same loading, but DEF50's effective diffusivity is 7.6 times higher, so the drug gets out much faster.</p></div>
@@ -147,6 +166,7 @@ for n in range(n_steps):
   <h2>References</h2>
   <ol>
     <li>Pimenta AFR, Serro AP, Colaço R, Chauhan A. Drug delivery to the eye anterior chamber by intraocular lenses: an in vivo concentration estimation model. Eur J Pharm Biopharm. 2018;133:63–69. (Model, parameters, effective levels, Fig. 3A data.)</li>
+    <li>ACULAR (ketorolac tromethamine ophthalmic solution) 0.5%, prescribing information. Allergan; 2025. (Eye-drop dosing.)</li>
     <li>Kleinmann G, et al. Hydrophilic acrylic intraocular lens as a drug-delivery system for fourth-generation fluoroquinolones. J Cataract Refract Surg. 2006;32(10):1717–1721. (Rabbit MFX data.)</li>
     <li>Crank J. The Mathematics of Diffusion. 2nd ed. Oxford: Clarendon Press; 1975.</li>
   </ol>
