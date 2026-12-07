@@ -60,16 +60,16 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
   <h2>The model: poster Equations 1–4</h2>
   <p>We modeled the drug moving across the 0.6 mm lens in one dimension. That works because the lens is about 10 times wider than it is thick, so very little drug leaves through the edges. The drug ends up in the aqueous humor, which we treat as well mixed.</p>
 </div>
-<div class="wide" style="margin:6px auto 4px"><img src="fig_model.png" alt="1D model: vitreous, drug-loaded IOL with simulated KETO-26Y profiles (bold line = 1 day), aqueous humor and cornea; L = 0.6 mm, dx = 30 µm" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;padding:8px"></div>
+<div class="wide" style="margin:6px auto 4px"><img src="fig_model.png" alt="1D model: vitreous, drug-loaded IOL with simulated moxifloxacin (MFX) profiles in 26Y (bold line = 3 days), aqueous humor and cornea; L = 0.6 mm, dx = 30 µm" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;padding:8px"></div>
 <div class="col">
   <div class="eq">\[\frac{\partial C}{\partial t}=D_e\frac{\partial^2 C}{\partial x^2}+G \tag{1}\]</div>
   <div class="eq">\[C(0,x)=K\,C_{load} \tag{2}\]</div>
   <div class="eq">\[C(t,0)=0,\qquad C(t,L)=K\,C_{aq}(t) \tag{3}\]</div>
   <div class="eq">\[\Delta t=\frac{dx^{2}}{2D_e} \tag{4}\]</div>
-  <p class="note">Eq. 1 is Fick's second law. G is 0 because the lens doesn't make or use up any drug. Eq. 2 says the lens starts soaked to equilibrium and the aqueous humor starts with no drug. (For the MFX check against the rabbit data, we started from a simulated 24-hour soak instead.) Eq. 3 treats the vitreous as a sink and keeps the front of the lens in equilibrium with the aqueous humor. Eq. 4 is the biggest time step that keeps the method stable, and we used 15% of it. The parameter values are in Table 1 below.</p>
+  <p class="note">Eq. 1 is Fick's second law. G is 0 because the lens doesn't make or use up any drug. Eq. 2 says the lens starts soaked to equilibrium and the aqueous humor starts with no drug. (For the MFX check against the rabbit data, we started from a simulated 24-hour soak instead.) Eq. 3 treats the vitreous as a sink and keeps the front of the lens in equilibrium with the aqueous humor. Eq. 4 is the biggest time step that keeps the method stable, and we used 15% of it. The parameter values are in the table below.</p>
   <p>The C<sub>aq</sub>(t) in Eq. 3 comes from a drug balance on the aqueous humor. Drug comes in from the lens and leaves through the cornea and with the normal turnover of fluid:</p>
   <div class="eq">\[V_{aq}\frac{dC_{aq}}{dt}=-A_l D_e\left.\frac{\partial C}{\partial x}\right|_{x=L}-(k_cA_c+q)\,C_{aq} \tag{A}\]</div>
-  <h3 id="table1" style="margin-top:22px">Table 1. Parameters for each case (Pimenta et al.)</h3>
+  <h3 id="table1" style="margin-top:22px">Fixed parameters for each case (Pimenta et al.)</h3>
   <div class="scroll"><table>
     <thead><tr><th>Parameter</th><th>MFX–26Y</th><th>KETO–26Y</th><th>KETO–DEF50</th></tr></thead>
     <tbody>
@@ -132,7 +132,7 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 </section>
 
 <section class="band" id="design"><div class="col">
-  <h2>How long could it last? (poster Fig. 5 and Table 2)</h2>
+  <h2>How long could it last? (poster Fig. 5 and Table 1)</h2>
   <p>We reran the KETO‑26Y model while changing one thing at a time and recorded how many days ketorolac stayed above its IC₅₀. Lowering D<sub>e</sub> helps the most. Ketorolac lasts 2 weeks at D<sub>e</sub> ≈ 1.6 × 10⁻¹³ m²/s, about 3× lower than in 26Y.</p>
 </div>
 <div class="wide" style="margin:6px auto 4px"><img src="fig_de_design.png" alt="Days ketorolac stays above IC50 versus effective diffusivity; 2-week De is about 1.6e-13 m2/s" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px"></div>
