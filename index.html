@@ -7,305 +7,268 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clinical, calm, a journal supplement read on a phone at a poster session.
-   IDEA: the supplementary-material page of a journal article: one reading column, wide figures.
-   PICTURE: the eye-scale animation itself, first thing on screen.
-   COLOUR and TYPE: white / deep ink, poster teal as the one accent, drug orange only for drug. Spectral titles, Inter text.
-   LAYOUT: single column up to 760px, videos break out to 1100px, equations scroll sideways on narrow screens. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1116);--ink:light-dark(#15181c,#e8edf2);--mute:light-dark(#5a6470,#9aa7b4);--teal:light-dark(#1f6f8b,#6cc3df);--drug:light-dark(#c8620f,#f39a4a);--panel:light-dark(#eef4f8,#151d25);--rule:light-dark(#d9e2ea,#26313c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Journal-style supplement. One column on phones; text beside figures on wide screens. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1116);--ink:light-dark(#15181c,#e8edf2);--mute:light-dark(#5a6470,#9aa7b4);--teal:light-dark(#1f6f8b,#6cc3df);--panel:light-dark(#eef4f8,#151d25);--rule:light-dark(#d9e2ea,#26313c)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(26px,4vw,34px);margin:0 0 .5em}
-.col{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
-.wide{max-width:1100px;margin:0 auto;padding:0 max(3vw,12px)}
-.band{padding:clamp(28px,5vw,56px) 0;border-top:1px solid var(--rule)}
-.eq{overflow-x:auto;padding:6px 0;font-size:1.05em}
-.box{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 18px;margin:14px 0}
-.note{color:var(--mute);font-size:14.5px}
-pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16.5px,0.55vw + 12px,19.5px)/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600}
+h1{font-size:clamp(32px,3.6vw + 8px,58px)}
+h2{font-size:clamp(26px,1.8vw + 12px,40px);margin-bottom:.45em}
+h3{font-size:1.1em;margin:0 0 .35em}
+p{margin:0 0 .8em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+.band{padding:clamp(30px,4.5vw,64px) 0;border-top:1px solid var(--rule)}
+.split,.grid2,.grid3{display:grid;gap:clamp(20px,3vw,44px)}
+@media (min-width:980px){
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+  .split.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.mt{margin-top:clamp(20px,3vw,40px)}
+figure{margin:0}
+.fig img{width:100%;height:auto;display:block;background:#fff;border-radius:10px;padding:8px}
+video{width:100%;display:block;border-radius:10px;background:#05070e;aspect-ratio:16/9}
+figcaption{margin-top:8px;color:var(--mute);font-size:.84em;line-height:1.5}
+.eq{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2vw,24px)}
+.card p:last-child{margin-bottom:0}
+.note{color:var(--mute);font-size:.86em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:.88em;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute)}
+ul,ol{margin:0 0 .8em;padding-left:1.3em}li{margin:.25em 0}
+.top{padding:clamp(24px,4vw,56px) 0 clamp(14px,2vw,22px)}
+.top p{margin:.6em 0 0;color:var(--mute);font-size:.95em}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+@media (min-width:1100px){.nav .wrap{flex-wrap:wrap}}
+.nav a{flex:none;color:var(--teal);text-decoration:none;font-weight:500;font-size:14.5px;border:1px solid var(--rule);border-radius:99px;padding:7px 14px;min-height:38px;display:inline-flex;align-items:center}
+.nav a:focus-visible,.copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+pre{background:#0e1724;color:#e6edf3;border-radius:12px;padding:16px 18px;font:clamp(12px,0.35vw + 8.5px,13.5px)/1.55 ui-monospace,Consolas,monospace;margin:10px 0 0;overflow-x:auto}
+.copy{font:500 14px Inter,sans-serif;color:var(--teal);background:none;border:1px solid var(--rule);border-radius:99px;padding:7px 16px;min-height:38px;cursor:pointer}
+@media (max-width:600px){.eq{font-size:.86em}table{font-size:.8em}th,td{padding:7px 6px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<style>
-.top{padding-top:clamp(22px,4vw,44px);padding-bottom:16px}
-.top h1{font-size:clamp(32px,5.4vw,50px)}
-.top p{margin:.6em 0 0;color:var(--mute);font-size:17px}
-.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
-.nav a{flex:none;color:var(--teal);text-decoration:none;font-weight:500;font-size:14.5px;border:1px solid var(--rule);border-radius:99px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
-.nav a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-figure{margin:0}
-video{width:100%;display:block;border-radius:10px;background:#05070e;aspect-ratio:16/9}
-figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
-</style>
-<header class="col top">
+<header class="top"><div class="wrap">
   <h1>Drug-loaded intraocular lenses could replace eye drops after cataract surgery</h1>
-  <p>Supplement to our BENG 5020 poster (Team 6: Isabel Anderson, Cassandra Butler, Carson Eaton and C.J. Johnson, Utah State University).</p>
-  <nav class="nav" aria-label="Sections">
-    <a href="#abstract">Abstract</a><a href="#model">Model</a><a href="#derive">Derivation</a><a href="#checks">Checks</a><a href="#validation">Validation</a><a href="#keto">26Y vs DEF50</a><a href="#design">Parameters</a><a href="#scaling">L²/D<sub>e</sub></a><a href="#next">Next steps</a><a href="#limits">Limitations</a><a href="#code">Code</a><a href="#refs">References</a>
-  </nav>
-</header>
+  <p>Supplement to our BENG 5020 poster · Team 6: Isabel Anderson, Cassandra Butler, Carson Eaton and C.J. Johnson · Utah State University</p>
+</div></header>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#abstract">Abstract</a><a href="#model">Model</a><a href="#method">Method</a><a href="#checks">Checks</a><a href="#validation">Validation</a><a href="#keto">26Y vs DEF50</a><a href="#design">Parameters</a><a href="#scaling">L²/D<sub>e</sub></a><a href="#next">Next steps</a><a href="#refs">References</a>
+</div></nav>
 
-<section class="band" id="abstract"><div class="col">
-  <h2>Abstract</h2>
-  <p>After cataract surgery, patients use ketorolac eye drops four times a day for two weeks. A drug-loaded intraocular lens (IOL) could release the drug inside the eye instead, but how long it works depends on the drug–lens pair. We modeled release with 1D Fick's law across the lens, coupled to a well-mixed aqueous humor that loses drug through the cornea and fluid turnover, and solved it in Python with explicit finite differences. We varied the effective diffusivity (D<sub>e</sub>), partition coefficient (<i>K</i>), lens thickness (<i>L</i>) and the back-face boundary condition. Against moxifloxacin rabbit data, our model had 13% mean error, compared with 28–54% for the published model. For ketorolac, the hydrophilic acrylic lens (26Y) stayed above the effective level for 6.0 days and the silicone hydrogel lens (DEF50) for 1.2 days, close to the published predictions. How long the drug lasted scaled roughly with <i>L</i>²/D<sub>e</sub>, while doubling <i>K</i> mainly doubled the early peak. A D<sub>e</sub> about 3× lower than in 26Y would cover the full two weeks of drops.</p>
-</div></section>
-
-<section class="wide" style="padding-bottom:28px">
+<section class="band" id="abstract" style="border-top:0"><div class="wrap split">
+  <div>
+    <h2>Abstract</h2>
+    <p>After cataract surgery, patients use ketorolac drops four times a day for two weeks. A drug-loaded intraocular lens (IOL) could release the drug inside the eye instead. We modeled release with 1D Fick's law across the lens, coupled to a well-mixed aqueous humor, and solved it with explicit finite differences in Python.</p>
+    <p>Against moxifloxacin rabbit data, our model had 13% mean error (published model: 28–54%). Ketorolac stayed above its effective level for <b>6.0 days</b> with the 26Y lens and <b>1.2 days</b> with DEF50. Release time scaled roughly with <i>L</i>²/D<sub>e</sub>, while doubling <i>K</i> mainly doubled the early peak. A D<sub>e</sub> about 3× lower than 26Y's would cover the full two weeks.</p>
+  </div>
   <figure>
     <video src="video1_eye_cutaway_KETO_26Y.mp4" poster="v1_poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
-    <figcaption><b>Animation 1.</b> Ketorolac leaving a drug-loaded 26Y lens over 7 days. The amount of drug in the lens and in the aqueous humor comes from our finite-difference model, but the picture itself is just an illustration. The eye isn't drawn to scale, the dots are exaggerated, and the drug streaming into the vitreous is only there to show the idea. Dots in the aqueous humor only show up while the drug is above its effective level (IC₅₀ = 0.045 µg/mL), which lasts about 6 days.</figcaption>
+    <figcaption><b>Animation 1.</b> Ketorolac leaving a 26Y lens over 7 days. Drug amounts come from our model; the drawing is an illustration and not to scale. Dots appear in the aqueous humor only while ketorolac is above IC₅₀ (0.045 µg/mL), about 6 days.</figcaption>
   </figure>
-</section>
-
-<style>
-table{border-collapse:collapse;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}
-th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{font-weight:600;color:var(--mute);font-size:14px}
-</style>
-<section class="band" id="model"><div class="col">
-  <h2>The model: poster Equations 1–4</h2>
-  <p>We modeled the drug moving across the 0.6 mm lens in one dimension. That works because the lens is about 10 times wider than it is thick, so very little drug leaves through the edges. The drug ends up in the aqueous humor, which we treat as well mixed.</p>
-</div>
-<div class="wide" style="margin:6px auto 4px"><img src="fig_model.png" alt="1D model: vitreous, drug-loaded IOL with simulated ketorolac profiles in 26Y with concentration and position axes (bold line = 1 day), aqueous humor and cornea; L = 0.6 mm, Δx = 30 µm" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;padding:8px"></div>
-<div class="col">
-  <div class="eq">\[\frac{\partial C}{\partial t}=D_e\frac{\partial^2 C}{\partial x^2}+G \tag{1}\]</div>
-  <div class="eq">\[C(0,x)=K\,C_{load} \tag{2}\]</div>
-  <div class="eq">\[C(t,0)=0,\qquad C(t,L)=K\,C_{aq}(t) \tag{3}\]</div>
-  <div class="eq">\[\Delta t=\frac{\Delta x^{2}}{2D_e} \tag{4}\]</div>
-  <p class="note">Eq. 1 is Fick's second law. G is 0 because the lens doesn't make or use up any drug. Eq. 2 says the lens starts soaked to equilibrium and the aqueous humor starts with no drug. (For the MFX check against the rabbit data, we started from a simulated 24-hour soak instead.) Eq. 3 treats the vitreous as a sink and keeps the front of the lens in equilibrium with the aqueous humor. Eq. 4 is the biggest time step that keeps the method stable, and we used 15% of it. The parameter values are in the table below.</p>
-  <p>The C<sub>aq</sub>(t) in Eq. 3 comes from a drug balance on the aqueous humor. Drug comes in from the lens and leaves through the cornea and with the normal turnover of fluid:</p>
-  <div class="eq">\[V_{aq}\frac{dC_{aq}}{dt}=-A_l D_e\left.\frac{\partial C}{\partial x}\right|_{x=L}-(k_cA_c+q)\,C_{aq} \tag{A}\]</div>
-  <h3 id="table1" style="margin-top:22px">Fixed parameters for each case (Pimenta et al.)</h3>
-  <div class="scroll"><table>
-    <thead><tr><th>Parameter</th><th>MFX–26Y</th><th>KETO–26Y</th><th>KETO–DEF50</th></tr></thead>
-    <tbody>
-      <tr><td><i>K</i>, partition coefficient (–)</td><td>1.88</td><td>2.89</td><td>3.14</td></tr>
-      <tr><td><i>D<sub>e</sub></i>, effective diffusivity (m²/s)</td><td>1.59 × 10⁻¹³</td><td>4.54 × 10⁻¹³</td><td>3.43 × 10⁻¹²</td></tr>
-      <tr><td><i>k<sub>c</sub></i>, corneal permeability (m/s)</td><td>1.58 × 10⁻⁸</td><td>5.31 × 10⁻⁸</td><td>5.31 × 10⁻⁸</td></tr>
-      <tr><td>Δt, time step (s)</td><td>425</td><td>149</td><td>19.7</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Same for every case: L = 0.6 mm, A<sub>l</sub> = 28.3 mm², V<sub>aq</sub> = 0.25 mL, A<sub>c</sub> = 1.3 cm², q = 2.5 µL/min, C<sub>load</sub> = 5 mg/mL. Effective levels: 0.06 µg/mL for MFX (MIC) and 0.045 µg/mL for ketorolac (IC₅₀).</p>
 </div></section>
 
-<section class="band" id="derive"><div class="col">
-  <h2>Step 1: Turning Fick's law into an update rule</h2>
-  <p>We split the lens into 20 equal pieces, which gives 21 nodes spaced Δx = L/20 = 30 µm apart. Then we Taylor-expanded C around node j:</p>
-  <div class="eq">\[C_{j\pm1}=C_j\pm \Delta x\,\frac{\partial C}{\partial x}+\frac{(\Delta x)^2}{2}\frac{\partial^2 C}{\partial x^2}\pm\frac{(\Delta x)^3}{6}\frac{\partial^3 C}{\partial x^3}+\ldots\]</div>
-  <p>Adding the + and − versions cancels the odd terms, so we can solve for the second derivative. For time, we used a simple forward step:</p>
-  <div class="eq">\[\frac{\partial^2 C}{\partial x^2}\approx\frac{C_{j+1}^{n}-2C_j^{n}+C_{j-1}^{n}}{(\Delta x)^2}\ \ \big(\text{error}\sim \Delta x^2\big),\qquad \frac{\partial C}{\partial t}\approx\frac{C_j^{n+1}-C_j^{n}}{\Delta t}\ \ \big(\text{error}\sim\Delta t\big)\]</div>
-  <p>Plugging both into Eq. 1 (with G = 0) and solving for the new value gives the update for each inside node (j = 1 to 19):</p>
-  <div class="box eq">\[C_j^{n+1}=Fo\,C_{j+1}^{n}+(1-2Fo)\,C_j^{n}+Fo\,C_{j-1}^{n},\qquad Fo=\frac{D_e\,\Delta t}{(\Delta x)^2}\]</div>
-  <p class="note">So each new value is a weighted average of that node and its two neighbors from the step before. This is the explicit forward-time, central-space method we used in class.</p>
+<section class="band" id="model"><div class="wrap split">
+  <div>
+    <h2>The model (poster Eqs. 1–4)</h2>
+    <p>The lens is about 10× wider than it is thick (0.6 mm), so we modeled the drug moving across it in 1D, into a well-mixed aqueous humor.</p>
+    <div class="eq">\[\frac{\partial C}{\partial t}=D_e\frac{\partial^2 C}{\partial x^2}+G \tag{1}\]</div>
+    <div class="eq">\[C(0,x)=K\,C_{load} \tag{2}\]</div>
+    <div class="eq">\[C(t,0)=0,\qquad C(t,L)=K\,C_{aq}(t) \tag{3}\]</div>
+    <div class="eq">\[\Delta t=\frac{\Delta x^{2}}{2D_e} \tag{4}\]</div>
+    <p class="note">(1) Fick's second law; G = 0 since the lens makes or uses no drug. (2) The lens starts soaked to equilibrium. (3) The vitreous is a sink; the lens front stays in equilibrium with the aqueous humor. (4) Stability limit; we used 15% of it.</p>
+    <p>C<sub>aq</sub>(t) comes from a drug balance: in from the lens, out through the cornea and fluid turnover.</p>
+    <div class="eq">\[\begin{aligned}V_{aq}\frac{dC_{aq}}{dt}=&-A_l D_e\left.\frac{\partial C}{\partial x}\right|_{x=L}\\&-(k_cA_c+q)\,C_{aq}\end{aligned} \tag{A}\]</div>
+  </div>
+  <div>
+    <figure class="fig"><img src="fig_model.png" alt="1D model: vitreous, drug-loaded IOL with simulated ketorolac profiles in 26Y (bold line = 1 day), aqueous humor and cornea; L = 0.6 mm, Δx = 30 µm"></figure>
+    <h3 class="mt">Parameters (Pimenta et al.)</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Parameter</th><th>MFX–26Y</th><th>KETO–26Y</th><th>KETO–DEF50</th></tr></thead>
+      <tbody>
+        <tr><td><i>K</i> (–)</td><td>1.88</td><td>2.89</td><td>3.14</td></tr>
+        <tr><td>D<sub>e</sub> (m²/s)</td><td>1.59 × 10⁻¹³</td><td>4.54 × 10⁻¹³</td><td>3.43 × 10⁻¹²</td></tr>
+        <tr><td>k<sub>c</sub>, cornea (m/s)</td><td>1.58 × 10⁻⁸</td><td>5.31 × 10⁻⁸</td><td>5.31 × 10⁻⁸</td></tr>
+        <tr><td>Δt (s)</td><td>425</td><td>149</td><td>19.7</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">All cases: L = 0.6 mm, A<sub>l</sub> = 28.3 mm², V<sub>aq</sub> = 0.25 mL, A<sub>c</sub> = 1.3 cm², q = 2.5 µL/min, C<sub>load</sub> = 5 mg/mL. Effective levels: MFX 0.06 µg/mL (MIC), ketorolac 0.045 µg/mL (IC₅₀).</p>
+  </div>
 </div></section>
 
-<section class="band" id="edges"><div class="col">
-  <h2>Step 2: The edges and the starting values</h2>
-  <p>The two edge nodes get reset every time step. At the back of the lens (j = 0), the vitreous carries drug away, so C₀ = 0. At the front (j = N), the lens stays in equilibrium with the aqueous humor, so C<sub>N</sub> = K·C<sub>aq</sub>. At time zero, every inside node holds K × 5 mg/mL and the aqueous humor has no drug. Written at the nodes, Eqs. 2 and 3 become:</p>
-  <div class="eq">\[C_0^{n}=0,\qquad C_N^{n}=K\,C_{aq}^{n},\qquad C_j^{0}=K\,C_{load}\ \ (j=1,\ldots,N-1)\]</div>
-</div></section>
-
-<section class="band" id="aqueous"><div class="col">
-  <h2>Step 3: The aqueous humor (Eq. A), using forward Euler</h2>
-  <div class="box eq">\[C_{aq}^{n+1}=C_{aq}^{n}+\frac{\Delta t}{V_{aq}}\left[A_lD_e\,\frac{C_{N-1}^{n}-C_N^{n}}{\Delta x}-(k_cA_c+q)\,C_{aq}^{n}\right]\]</div>
-  <p>Drug comes in through the front face of the lens, which we get from a backward difference of ∂C/∂x at x = L. It leaves through the cornea (k<sub>c</sub>A<sub>c</sub>) and with aqueous turnover (q = 2.5 µL/min). Each time step goes in this order: find the flux from the old profile, update C<sub>aq</sub>, update the inside lens nodes, then reset the edges.</p>
-</div></section>
-
-<section class="band" id="steps"><div class="col">
-  <h2>Step 4: Picking Δt and Δx</h2>
-  <p>In the update rule, (1 − 2Fo) multiplies the old value. If that number goes negative, small errors flip sign and get bigger every step, so we need</p>
-  <div class="eq">\[1-2Fo\geq0\quad\Longrightarrow\quad \Delta t\leq\frac{\Delta x^2}{2D_e}\]</div>
-  <p>That limit is Eq. 4 on the poster. We used Fo = 0.075, which is 15% of the limit, with Δx = 30 µm:</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Case</th><th>D<sub>e</sub> (m²/s)</th><th>Δt</th></tr></thead>
-    <tbody><tr><td>MFX–26Y</td><td>1.59 × 10⁻¹³</td><td>425 s</td></tr><tr><td>KETO–26Y</td><td>4.54 × 10⁻¹³</td><td>149 s</td></tr><tr><td>KETO–DEF50</td><td>3.43 × 10⁻¹²</td><td>19.7 s</td></tr></tbody>
-  </table></div>
-</div></section>
-
-<section class="band" id="checks"><div class="col">
-  <h2>Checking the numbers: stability and grid size</h2>
-  <p>Before trusting any results, we checked the two choices from Step 4.</p>
-  <p><b>Stability.</b> If Fo is above 0.5, the (1 − 2Fo) weight in the update rule goes negative. The plot below runs the same lens both ways. At Fo = 0.6 the profile turns into a sawtooth after only 12 steps and even goes below zero, which is impossible for a concentration. At the Fo = 0.075 we used, it stays smooth.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_stability.png" alt="Lens profile after 4 hours: smooth at Fo = 0.075, sawtooth with negative values at Fo = 0.6" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>Stability.</b> Ketorolac across the 26Y lens after 4 hours (no aqueous coupling, just Eq. 1). Same physics, different time step.</figcaption></figure></div>
-<div class="col">
-  <p><b>Grid size.</b> A spacing of L/20 is finer than the L/10 rule of thumb from class. Doubling to 41 nodes (Δx = 15 µm) didn't change the result we care about: ketorolac stayed above IC₅₀ for 5.970 days either way in 26Y, and 1.153 days either way in DEF50. The early peak moved more (39 to 43 µg/mL in 26Y), so we treat peak values as approximate.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_grid.png" alt="Ketorolac in the aqueous humor for 21 vs 41 nodes; the curves overlap" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>Grid check.</b> The two curves sit on top of each other. Dotted line: IC₅₀ = 0.045 µg/mL.</figcaption></figure></div>
-</section>
-
-<section class="band" id="validation"><div class="col">
-  <h2>Model check: moxifloxacin in rabbit eyes (poster Fig. 3)</h2>
-  <p>Pimenta et al. had no animal data for ketorolac, so we checked the model against the one drug with rabbit data: moxifloxacin (MFX) from a similar lens, measured at 4, 8 and 12 hours. To match that study, the lens was soaked for 24 hours before implanting instead of being fully loaded.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_mfx.png" alt="MFX in the aqueous humor: our simulation, rabbit data with error bars, and the published model range" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>Model check.</b> Dashed line: our simulation. Diamonds: rabbit data (read from Pimenta Fig. 3A, ± error). Shaded band: the published model's range.</figcaption></figure></div>
-<div class="col">
-  <div class="scroll"><table>
-    <thead><tr><th>Time</th><th>Rabbit data (µg/mL)</th><th>Our model</th><th>Published model</th><th>Our error</th></tr></thead>
-    <tbody>
-      <tr><td>4 h</td><td>9.8 ± 2.8</td><td>8.9</td><td>9.6–11.7</td><td>9%</td></tr>
-      <tr><td>8 h</td><td>4.6 ± 1.0</td><td>5.0</td><td>6.3–7.6</td><td>8%</td></tr>
-      <tr><td>12 h</td><td>2.7 ± 0.3</td><td>3.3</td><td>3.9–4.7</td><td>22%</td></tr>
-      <tr><td><b>Mean</b></td><td></td><td></td><td><b>28–54%</b></td><td><b>13%</b></td></tr>
-    </tbody>
-  </table></div>
-  <p>Our curve lands inside the error bars at 2 of the 3 time points (the published model hits 1 of 3), and its root-mean-square error is 0.65 µg/mL vs. 1.20–2.38 µg/mL. Ours peaks at about 2 hours. The first rabbit measurement is at 4 hours, so the data can't show exactly when the real peak was, but it suggests our rise is a little early. The likely reasons are that we treat the aqueous humor as instantly mixed right after surgery, and that the rabbits had a similar C‑flex lens while K and D<sub>e</sub> were measured in 26Y. Numerical error isn't the cause; the grid check above changed results by less than 0.1%.</p>
-</div></section>
-
-<section class="band" id="keto"><div class="col">
-  <h2>Ketorolac: 26Y vs. DEF50 (poster Fig. 4)</h2>
-  <p>With the model checked, we ran ketorolac in both lenses. DEF50's D<sub>e</sub> is 7.6× higher, so the drug rushes out: a high early peak (about 130 µg/mL) and then a fast drop. In 26Y the peak is about 40 µg/mL, but the drug keeps coming. Ketorolac stays above its IC₅₀ for <b>6.0 days in 26Y vs. 1.2 days in DEF50</b>, about 5× longer. Pimenta reported about 6 and about 1 day for the same two lenses. Our 26Y curve follows their Fig. 4b within about 10%; our DEF50 peak runs about 30% higher than theirs.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_keto.png" alt="Ketorolac in the aqueous humor for the 26Y and DEF50 lenses on a log scale, with the IC50 line" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>Lens comparison.</b> Log scale. Dots mark where each curve crosses the effective level (IC₅₀).</figcaption></figure></div>
-</section>
-
-<section class="band" id="profiles" style="border-top:0;padding-top:0"><div class="col">
-  <h3 style="margin-top:6px">What happens inside the lens</h3>
-  <p>Each dot is one of the 21 nodes from our finite-difference grid. The lens starts evenly loaded at <i>K</i>·C<sub>load</sub> = 14.45 mg/mL. Drug leaves from both faces first, since the vitreous side is a sink and the aqueous side tracks the low drug level in the aqueous humor, so the center holds on to drug the longest. By 1 day the center is down to about 6 mg/mL, and by 3 days the lens is nearly empty.</p>
-</div>
-<div class="wide" style="margin:6px auto 4px"><figure><img src="fig_lens_profiles.png" alt="Ketorolac concentration across the 26Y lens at 0 h, 6 h, 1 day and 3 days" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;padding:8px">
-  <figcaption><b>Lens profiles.</b> Simulated ketorolac across the 26Y lens (vitreous side on the left, aqueous side on the right).</figcaption></figure></div>
-</section>
-
-<section class="band" id="molecular">
-  <div class="col"><h2>Molecular view: 26Y vs. DEF50</h2>
-  <p>Same drug and same loading, but DEF50's effective diffusivity is 7.6 times higher, so the drug gets out much faster.</p></div>
-  <div class="wide"><figure>
-    <video src="video2_molecular_KETO_26Y_vs_DEF50.mp4" poster="v2_poster.jpg" controls muted loop playsinline preload="metadata"></video>
-    <figcaption><b>Animation 2.</b> Each molecule moves randomly at the speed set by its lens's measured D<sub>e</sub>. The bars count the molecules still in the lens, and they line up with the dashed line from our finite-difference model. Ketorolac stays above its effective level for about 6 days in 26Y but only about 1.2 days in DEF50. The molecule sizes and the polymer network are drawn for clarity and aren't to scale.</figcaption>
-  </figure></div>
-</section>
-
-<section class="band" id="design"><div class="col">
-  <h2>What controls how long it lasts? (poster Table 2)</h2>
-  <p>Our hypothesis was that <b>lowering D<sub>e</sub> or thickening the lens keeps the drug effective longer, while raising K mainly raises the early spike.</b> To test it, we reran the ketorolac–26Y model changing one thing at a time and recorded how many days ketorolac stayed above its IC₅₀.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Changed</th><th>Range</th><th>Days above IC₅₀</th><th>Early peak (µg/mL)</th></tr></thead>
-    <tbody>
-      <tr><td>D<sub>e</sub> (m²/s)</td><td>1.2×10⁻¹³ – 4.5×10⁻¹²</td><td>17.7 – 0.9</td><td>17 – 138</td></tr>
-      <tr><td><i>K</i> or drug loading</td><td>1× – 2×</td><td>6.0 – 6.6</td><td>39 – 78</td></tr>
-      <tr><td><i>L</i>, lens thickness (mm)</td><td>0.6 – 0.9</td><td>6.0 – 12.5</td><td>39 – 36</td></tr>
-      <tr><td>Back face (x = 0)</td><td>C = 0 → no flux</td><td>6.0 – 21.1</td><td>39 – 39</td></tr>
-      <tr><td><b>2-week target</b></td><td><b>D<sub>e</sub> ≈ 1.6×10⁻¹³</b></td><td><b>14</b></td><td></td></tr>
-    </tbody>
-  </table></div>
-  <h3>Effective diffusivity, D<sub>e</sub></h3>
-  <p>This is the biggest lever. Going from DEF50's D<sub>e</sub> to 26Y's takes ketorolac from about 1 day to 6, and about 3× lower than 26Y (D<sub>e</sub> ≈ 1.6×10⁻¹³ m²/s) reaches the full 2 weeks of drops. A lower D<sub>e</sub> also flattens the spike: at D<sub>e</sub> ÷ 3 the peak falls from 39 to 20 µg/mL.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_De.png" alt="Days above IC50 versus effective diffusivity, with DEF50, 26Y and the 2-week target marked" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>D<sub>e</sub> sweep.</b> 26Y's K for every run (the DEF50 point uses its own K). Dotted line: 2 weeks.</figcaption></figure></div>
-<div class="col">
-  <h3>Partition coefficient, <i>K</i> (or drug loading)</h3>
-  <p>More drug in the lens raises the early peak almost one-for-one (2× K gives 2× the peak), but it barely stretches the release: 2× K adds about 0.7 days and 3× adds about 1 day. The extra drug leaves at the same rate as the rest, so it only buys a little time at the end. In our model, doubling K and doubling the loading concentration do the same thing, because the lens starts at K·C<sub>load</sub>.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_K.png" alt="Days above IC50 and early peak versus K multiplier; the peak rises steeply while days barely change" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>K sweep.</b> Left axis: days above IC₅₀. Right axis: early peak in the aqueous humor.</figcaption></figure></div>
-<div class="col">
-  <h3>Lens thickness, <i>L</i></h3>
-  <p>A thicker lens gives the drug a longer path out. Going from 0.6 to 0.9 mm (1.5×) roughly doubles the time, from 6.0 to 12.5 days, and 1.0 mm gets to about 15 days. The dotted line is what pure L² scaling would predict, and our model follows it closely. In practice, lens thickness is mostly set by the optics, so this lever is limited.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_L.png" alt="Days above IC50 versus lens thickness, close to L squared scaling" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>Thickness sweep.</b> Dotted line: the 0.6 mm result scaled by (L/0.6 mm)².</figcaption></figure></div>
-<div class="col">
-  <h3>Back face: open vs. sealed</h3>
-  <p>In the base model, the vitreous side is a perfect sink (C = 0), so roughly half the drug leaves backward and never reaches the aqueous humor. If the back face were sealed with a drug-impermeable layer (zero flux at x = 0), all the drug would have to go forward. That stretches the effect from 6.0 to 21.1 days without raising the peak, because the early release comes from the front face either way.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_back.png" alt="Ketorolac in the aqueous humor with the back face open versus sealed" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>Back-face boundary condition.</b> Same lens and drug; only the condition at x = 0 changes.</figcaption></figure></div>
-<div class="col">
-  <div class="box"><p style="margin:.4em 0"><b>Hypothesis check.</b> Lowering D<sub>e</sub> or thickening the lens kept the drug effective longer ✔. Raising K mainly raised the early spike (2× peak, +0.7 days) ✔. Sealing the back face turned out to be an even bigger lever than we expected.</p></div>
-</div></section>
-
-<section class="band" id="scaling"><div class="col">
-  <h2>Why release time scales with L²/D<sub>e</sub></h2>
-  <p>Fick's law only has one built-in time scale. If we measure position as a fraction of the thickness and time in units of L²/D<sub>e</sub>, Eq. 1 loses both parameters:</p>
-  <div class="eq">\[x^*=\frac{x}{L},\qquad Fo=\frac{D_e\,t}{L^2}\qquad\Longrightarrow\qquad \frac{\partial C}{\partial Fo}=\frac{\partial^2 C}{\partial x^{*2}}\]</div>
-  <p>That means any two lenses with the same starting and edge conditions empty along the <i>same</i> curve when plotted against Fo, the Fourier number. To reach any given fraction released, a lens needs the same Fo, so the time it takes grows in proportion to L²/D<sub>e</sub>. A sealed back face fits the same picture: zero flux at x = 0 acts like a mirror, so a sealed lens behaves like half of an open lens twice as thick (L<sub>eff</sub> = 2L).</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_scaling.png" alt="Fraction of drug left in the lens versus time for four lenses, and the same curves collapsing onto one when plotted against the Fourier number" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>Collapse onto one curve.</b> Top: four very different lenses empty at very different rates. Bottom: plotted against Fo = D<sub>e</sub>t/L<sub>eff</sub>², they become one curve.</figcaption></figure></div>
-<div class="col">
-  <p>The time above IC₅₀ follows the same trend, but not perfectly, because it also depends on how fast the eye clears the drug and where the IC₅₀ line sits. Across all 30 of our runs it goes as (L²/D<sub>e</sub>)<sup>0.83</sup> (R² = 0.999), which is why we say it scales <i>roughly</i> with L²/D<sub>e</sub>.</p>
-</div>
-<div class="wide" style="margin:10px auto 6px"><figure><img src="fig_web_scaling_days.png" alt="Days above IC50 versus L squared over De on log axes for all runs, falling on one line with slope 0.83" loading="lazy" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
-  <figcaption style="margin:10px auto 0"><b>Every run on one trend.</b> D<sub>e</sub> sweep, thickness sweep and the sealed back (as 2L) all fall on the same line.</figcaption></figure></div>
-<div class="col">
-  <div class="scroll"><table>
-    <thead><tr><th>Change (from 6.0 days)</th><th>L²/D<sub>e</sub> predicts</th><th>Our model</th></tr></thead>
-    <tbody>
-      <tr><td><i>L</i> × 1.5</td><td>2.25×</td><td>2.1× (12.5 d)</td></tr>
-      <tr><td>D<sub>e</sub> ÷ 3</td><td>3×</td><td>2.5× (14.7 d)</td></tr>
-      <tr><td>Sealed back (acts like 2L)</td><td>4×</td><td>3.5× (21.1 d)</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="band" id="next"><div class="col">
-  <h2>Future directions</h2>
-  <p>A model like this can set a design target before anyone makes a lens:</p>
-  <ol>
-    <li><b>Model</b> a target: D<sub>e</sub> ≈ 1.6 × 10⁻¹³ m²/s for ketorolac.</li>
-    <li><b>Make</b> a lens near that target, by picking a material or changing it (for example, a vitamin E diffusion barrier, or a drug-impermeable back coating).</li>
-    <li><b>Test</b> it to check the 2-week prediction, first in the lab, then in animals.</li>
-  </ol>
-  <p><b>Lead:</b> Topete et al. loaded moxifloxacin and ketorolac together into the same 26Y material, which improved ketorolac release; that lens was predicted to work for at least 16 days. Our model suggests that mostly reflects a lower effective D<sub>e</sub>, since K barely changes duration. Their fitted values would confirm it.</p>
-  <h3>How D<sub>e</sub> and K are measured</h3>
-  <p>Both come from a simple in vitro test. The lens is soaked in drug solution until it stops taking up drug; K is the drug concentration in the lens divided by the concentration left in the solution. The lens is then moved into fresh buffer at about 36 °C, the released drug is measured over time (UV‑Vis or HPLC), and that release curve is fit to Fick's law for a thin slab. The best-fit diffusivity is D<sub>e</sub>. Because it captures everything that slows the drug down (the polymer mesh, water content and drug–polymer binding), D<sub>e</sub> belongs to the drug–lens pair, not to either one alone.</p>
-</div></section>
-
-<section class="band" id="limits"><div class="col">
-  <h2>Limitations</h2>
-  <ul>
-    <li>D<sub>e</sub> and <i>K</i> belong to a drug–lens pair, so they have to be measured (fit to release data) for every new drug and lens material.</li>
-    <li>We could only check the model against animal data for one drug, moxifloxacin in rabbits. The ketorolac results are predictions.</li>
-    <li>Clearance through the cornea and aqueous turnover are held constant, even though they can change right after surgery.</li>
-    <li>The model is 1D. It ignores the lens edges and curvature, which is reasonable because the lens is about 10× wider than it is thick.</li>
-  </ul>
-</div></section>
-
-<style>
-pre{background:#0e1724;color:#e6edf3;border-radius:12px;padding:16px 18px;font:14px/1.55 ui-monospace,Consolas,monospace;margin:12px 0}
-.copy{font:500 14.5px Inter,sans-serif;color:var(--teal);background:none;border:1px solid var(--rule);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
-.copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-</style>
-<section class="band" id="code"><div class="col">
-  <h2>The main loop of our Python code</h2>
-  <button class="copy" id="copyBtn" type="button">Copy code</button>
-<pre id="code-text">dx = L / 20                         # 30 µm, 21 nodes
-dt = Fo * dx**2 / De                # Fo = 0.075 (stable for Fo &lt;= 0.5)
-C = np.full(21, K * C_load)         # Eq. 2: lens fully loaded
+<section class="band" id="method"><div class="wrap split">
+  <div>
+    <h2>From Fick's law to code</h2>
+    <p>We split the lens into 21 nodes (Δx = L/20 = 30 µm) and used a central difference in space and a forward step in time:</p>
+    <div class="eq">\[\frac{\partial^2 C}{\partial x^2}\approx\frac{C_{j+1}^{n}-2C_j^{n}+C_{j-1}^{n}}{\Delta x^2}\]</div>
+    <div class="eq">\[\frac{\partial C}{\partial t}\approx\frac{C_j^{n+1}-C_j^{n}}{\Delta t}\]</div>
+    <p>Putting both into Eq. 1 gives the update for each inside node:</p>
+    <div class="box eq">\[C_j^{n+1}=Fo\,C_{j+1}^{n}+(1-2Fo)\,C_j^{n}+Fo\,C_{j-1}^{n}\]\[Fo=\frac{D_e\,\Delta t}{\Delta x^2}\]</div>
+    <p>The edges reset every step (C<sub>0</sub> = 0, C<sub>N</sub> = K·C<sub>aq</sub>). The aqueous humor uses forward Euler, with the lens flux from a backward difference:</p>
+    <div class="box eq">\[\begin{aligned}C_{aq}^{n+1}=C_{aq}^{n}+\frac{\Delta t}{V_{aq}}\Big[&A_lD_e\,\frac{C_{N-1}^{n}-C_N^{n}}{\Delta x}\\&-(k_cA_c+q)\,C_{aq}^{n}\Big]\end{aligned}\]</div>
+    <p>The weight (1 − 2Fo) must stay ≥ 0, which gives Eq. 4. We used Fo = 0.075.</p>
+  </div>
+  <div>
+    <h3>Main loop of our Python code</h3>
+    <button class="copy" id="copyBtn" type="button">Copy code</button>
+<pre id="code-text">dx = L / 20                    # 30 µm, 21 nodes
+dt = Fo * dx**2 / De           # Fo = 0.075 (stable &lt;= 0.5)
+C = np.full(21, K * C_load)    # Eq. 2: fully loaded
 C[0], Caq = 0.0, 0.0
 C[-1] = K * Caq
 
 for n in range(n_steps):
-    flux = A_l * De * (C[-2] - C[-1]) / dx                   # lens -> aqueous
-    Caq_new = Caq + dt / V_aq * (flux - (kc*A_c + q) * Caq)  # Eq. A, Euler
-    C[1:-1] += Fo * (C[2:] - 2*C[1:-1] + C[:-2])             # Eq. 1, FTCS
+    flux = A_l*De*(C[-2] - C[-1])/dx          # lens -> aqueous
+    Caq_new = Caq + dt/V_aq*(flux - (kc*A_c + q)*Caq)  # Eq. A
+    C[1:-1] += Fo*(C[2:] - 2*C[1:-1] + C[:-2])  # Eq. 1, FTCS
     Caq = Caq_new
-    C[0], C[-1] = 0.0, K * Caq                               # Eq. 3: edges</pre>
+    C[0], C[-1] = 0.0, K*Caq                  # Eq. 3: edges</pre>
+  </div>
 </div></section>
 
-<section class="band" id="refs"><div class="col">
+<section class="band" id="checks"><div class="wrap">
+  <h2>Checking the numbers</h2>
+  <div class="grid2">
+    <figure class="fig"><img src="fig_web_stability.png" alt="Lens profile after 4 hours: smooth at Fo = 0.075, sawtooth with negative values at Fo = 0.6" loading="lazy">
+      <figcaption><b>Stability.</b> At Fo = 0.6 the profile becomes a sawtooth with negative values after 12 steps. At our Fo = 0.075 it stays smooth.</figcaption></figure>
+    <figure class="fig"><img src="fig_web_grid.png" alt="Ketorolac in the aqueous humor for 21 vs 41 nodes; the curves overlap" loading="lazy">
+      <figcaption><b>Grid size.</b> 41 nodes gave the same days above IC₅₀ (5.970 d in 26Y, 1.153 d in DEF50). The 26Y peak moved from 39 to 43 µg/mL, so peaks are approximate.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="validation"><div class="wrap split">
+  <div>
+    <h2>Model check: moxifloxacin (poster Fig. 3)</h2>
+    <p>Pimenta et al. had no animal data for ketorolac, so we checked the model against moxifloxacin (MFX) rabbit data at 4, 8 and 12 h, starting from a 24-hour soak to match the study.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Time</th><th>Rabbit (µg/mL)</th><th>Ours</th><th>Published</th><th>Our error</th></tr></thead>
+      <tbody>
+        <tr><td>4 h</td><td>9.8 ± 2.8</td><td>8.9</td><td>9.6–11.7</td><td>9%</td></tr>
+        <tr><td>8 h</td><td>4.6 ± 1.0</td><td>5.0</td><td>6.3–7.6</td><td>8%</td></tr>
+        <tr><td>12 h</td><td>2.7 ± 0.3</td><td>3.3</td><td>3.9–4.7</td><td>22%</td></tr>
+        <tr><td><b>Mean</b></td><td></td><td></td><td><b>28–54%</b></td><td><b>13%</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>Our curve is inside the error bars at 2 of 3 points (published model: 1 of 3), with RMSE 0.65 vs. 1.20–2.38 µg/mL. It likely rises a little early because we assume an instantly mixed aqueous humor, and the rabbits had a similar C‑flex lens rather than 26Y.</p>
+  </div>
+  <figure class="fig"><img src="fig_web_mfx.png" alt="MFX in the aqueous humor: our simulation, rabbit data with error bars, and the published model range" loading="lazy">
+    <figcaption>Dashed: our model. Diamonds: rabbit data (Pimenta Fig. 3A, ± error). Band: published model range.</figcaption></figure>
+</div></section>
+
+<section class="band" id="keto"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2>Ketorolac: 26Y vs. DEF50 (poster Fig. 4)</h2>
+      <p>DEF50's D<sub>e</sub> is 7.6× higher, so ketorolac rushes out: a peak near 130 µg/mL, then a fast drop. 26Y peaks near 40 µg/mL but keeps releasing.</p>
+      <p>Ketorolac stays above IC₅₀ for <b>6.0 days in 26Y vs. 1.2 days in DEF50</b>, matching Pimenta's ~6 and ~1 days. Our 26Y curve follows their Fig. 4b within ~10%; our DEF50 peak runs ~30% higher.</p>
+    </div>
+    <figure class="fig"><img src="fig_web_keto.png" alt="Ketorolac in the aqueous humor for the 26Y and DEF50 lenses on a log scale, with the IC50 line" loading="lazy">
+      <figcaption>Log scale. Dots mark where each curve drops below IC₅₀.</figcaption></figure>
+  </div>
+  <div class="grid2 mt">
+    <figure class="fig"><img src="fig_lens_profiles.png" alt="Ketorolac concentration across the 26Y lens at 0 h, 6 h, 1 day and 3 days" loading="lazy">
+      <figcaption><b>Inside the 26Y lens.</b> Drug leaves both faces first, so the center holds on longest (about 6 mg/mL at 1 day; nearly empty by 3 days).</figcaption></figure>
+    <figure>
+      <video src="video2_molecular_KETO_26Y_vs_DEF50.mp4" poster="v2_poster.jpg" controls muted loop playsinline preload="metadata"></video>
+      <figcaption><b>Animation 2.</b> Molecules move at each lens's measured D<sub>e</sub>; the bar counts match our model (dashed line). Not to scale.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="design"><div class="wrap">
+  <h2>What controls how long it lasts? (poster Table 2)</h2>
+  <p style="max-width:860px"><b>Hypothesis:</b> lowering D<sub>e</sub> or thickening the lens keeps the drug effective longer, while raising <i>K</i> mainly raises the early spike. We reran ketorolac–26Y changing one thing at a time.</p>
+  <div class="scroll" style="max-width:900px"><table>
+    <thead><tr><th>Changed</th><th>Range</th><th>Days above IC₅₀</th><th>Peak (µg/mL)</th></tr></thead>
+    <tbody>
+      <tr><td>D<sub>e</sub> (m²/s)</td><td>1.2×10⁻¹³ – 4.5×10⁻¹²</td><td>17.7 – 0.9</td><td>17 – 138</td></tr>
+      <tr><td><i>K</i> or loading</td><td>1× – 2×</td><td>6.0 – 6.6</td><td>39 – 78</td></tr>
+      <tr><td><i>L</i> (mm)</td><td>0.6 – 0.9</td><td>6.0 – 12.5</td><td>39 – 36</td></tr>
+      <tr><td>Back face</td><td>C = 0 → no flux</td><td>6.0 – 21.1</td><td>39 – 39</td></tr>
+      <tr><td><b>2-week target</b></td><td><b>D<sub>e</sub> ≈ 1.6×10⁻¹³</b></td><td><b>14</b></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2 mt">
+    <div class="card"><h3>D<sub>e</sub>: the biggest lever</h3><p>DEF50 → 26Y takes ketorolac from ~1 day to 6. About 3× lower than 26Y reaches 2 weeks, and the peak drops too (39 → 20 µg/mL at D<sub>e</sub> ÷ 3).</p>
+      <figure class="fig"><img src="fig_web_De.png" alt="Days above IC50 versus effective diffusivity, with DEF50, 26Y and the 2-week target marked" loading="lazy"></figure></div>
+    <div class="card"><h3><i>K</i> (or drug loading)</h3><p>2× <i>K</i> doubles the early peak but adds only ~0.7 days (3×: ~1 day). The extra drug leaves at the same rate as the rest.</p>
+      <figure class="fig"><img src="fig_web_K.png" alt="Days above IC50 and early peak versus K multiplier; the peak rises steeply while days barely change" loading="lazy"></figure></div>
+    <div class="card"><h3>Lens thickness, <i>L</i></h3><p>0.6 → 0.9 mm roughly doubles the time (6.0 → 12.5 d), close to <i>L</i>² scaling (dotted). Thickness is mostly set by the optics, so this lever is limited.</p>
+      <figure class="fig"><img src="fig_web_L.png" alt="Days above IC50 versus lens thickness, close to L squared scaling" loading="lazy"></figure></div>
+    <div class="card"><h3>Back face: open vs. sealed</h3><p>About half the drug normally leaves into the vitreous. Sealing that face (zero flux) sends it all forward: 6.0 → 21.1 days, same peak.</p>
+      <figure class="fig"><img src="fig_web_back.png" alt="Ketorolac in the aqueous humor with the back face open versus sealed" loading="lazy"></figure></div>
+  </div>
+  <div class="box mt"><b>Hypothesis check.</b> Lower D<sub>e</sub> or a thicker lens kept the drug effective longer ✔. Higher <i>K</i> mainly raised the spike (2× peak, +0.7 days) ✔. Sealing the back face was an even bigger lever than expected.</div>
+</div></section>
+
+<section class="band" id="scaling"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2>Why release time scales with <i>L</i>²/D<sub>e</sub></h2>
+      <p>Scaling position by L and time by L²/D<sub>e</sub> removes both parameters from Eq. 1:</p>
+      <div class="eq">\[x^*=\frac{x}{L},\qquad Fo=\frac{D_e\,t}{L^2}\]</div>
+      <div class="eq">\[\Longrightarrow\quad \frac{\partial C}{\partial Fo}=\frac{\partial^2 C}{\partial x^{*2}}\]</div>
+      <p>So every lens empties along the same curve vs. Fo, and the time to release any fraction grows with L²/D<sub>e</sub>. A sealed back acts like a mirror, so it behaves like an open lens twice as thick (L<sub>eff</sub> = 2L).</p>
+      <p>Days above IC₅₀ also depend on how fast the eye clears the drug, so they follow (L²/D<sub>e</sub>)<sup>0.83</sup> across all 30 runs (R² = 0.999): <i>roughly</i> L²/D<sub>e</sub>.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Change (from 6.0 d)</th><th>L²/D<sub>e</sub> predicts</th><th>Our model</th></tr></thead>
+        <tbody>
+          <tr><td><i>L</i> × 1.5</td><td>2.25×</td><td>2.1× (12.5 d)</td></tr>
+          <tr><td>D<sub>e</sub> ÷ 3</td><td>3×</td><td>2.5× (14.7 d)</td></tr>
+          <tr><td>Sealed back (2L)</td><td>4×</td><td>3.5× (21.1 d)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <figure class="fig"><img src="fig_web_scaling.png" alt="Fraction of drug left in the lens versus time for four lenses, and the same curves collapsing onto one when plotted against the Fourier number" loading="lazy">
+      <figcaption>Top: four lenses empty at very different rates. Bottom: vs. Fo = D<sub>e</sub>t/L<sub>eff</sub>², they become one curve.</figcaption></figure>
+  </div>
+  <figure class="fig mt" style="max-width:760px;margin-left:auto;margin-right:auto"><img src="fig_web_scaling_days.png" alt="Days above IC50 versus L squared over De on log axes for all runs, falling on one line with slope 0.83" loading="lazy">
+    <figcaption>Every run (D<sub>e</sub> sweep, thickness sweep, sealed back as 2L) falls on one trend.</figcaption></figure>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+  <h2>Next steps and limitations</h2>
+  <div class="grid3">
+    <div class="card"><h3>Future directions</h3>
+      <ol>
+        <li><b>Model</b> a target: D<sub>e</sub> ≈ 1.6 × 10⁻¹³ m²/s for ketorolac.</li>
+        <li><b>Make</b> a lens near it (new material, a vitamin E diffusion barrier, or a sealed back).</li>
+        <li><b>Test</b> it in the lab, then in animals.</li>
+      </ol>
+      <p><b>Lead:</b> co-loading MFX with ketorolac in 26Y improved ketorolac release (≥16 days predicted; Topete et al.). Our model suggests that mostly reflects a lower D<sub>e</sub>.</p></div>
+    <div class="card"><h3>How D<sub>e</sub> and <i>K</i> are measured</h3>
+      <p>Soak the lens until it stops taking up drug: <i>K</i> = drug in the lens ÷ drug left in the solution. Then release it into fresh buffer at ~36 °C, measure the drug over time (UV‑Vis or HPLC), and fit Fick's law for a slab. The best fit is D<sub>e</sub>, which belongs to the drug–lens pair.</p></div>
+    <div class="card"><h3>Limitations</h3>
+      <ul>
+        <li>The model simplifies the eye, so experiments must validate it.</li>
+        <li>Only MFX has rabbit data; ketorolac results are predictions.</li>
+        <li>Corneal clearance and turnover are held constant, though they can change after surgery.</li>
+        <li>1D: lens edges and curvature are ignored.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="refs"><div class="wrap"><div style="max-width:1000px">
   <h2>References</h2>
-  <ol>
-    <li>Pimenta AFR, Serro AP, Colaço R, Chauhan A. Drug delivery to the eye anterior chamber by intraocular lenses: an in vivo concentration estimation model. Eur J Pharm Biopharm. 2018;133:63–69. (Model, parameters, effective levels, Fig. 3A data.)</li>
-    <li>ACULAR (ketorolac tromethamine ophthalmic solution) 0.5%, prescribing information. Allergan; 2025. (Eye-drop dosing.)</li>
-    <li>Topete A, Serro AP, Saramago B. Dual drug delivery from intraocular lens material for prophylaxis of endophthalmitis in cataract surgery. Int J Pharm. 2019;558:43–52. (Moxifloxacin + ketorolac co-loaded in CI26Y; predicted ≥16 days of ketorolac activity.)</li>
-    <li>Peng CC, Kim J, Chauhan A. Extended delivery of hydrophilic drugs from silicone-hydrogel contact lenses containing vitamin E diffusion barriers. Biomaterials. 2010;31(14):4032–4047. (Vitamin E barriers lower drug diffusivity.)</li>
-    <li>Kleinmann G, et al. Hydrophilic acrylic intraocular lens as a drug-delivery system for fourth-generation fluoroquinolones. J Cataract Refract Surg. 2006;32(10):1717–1721. (Rabbit MFX data.)</li>
+  <ol class="note" style="font-size:.9em">
+    <li>Pimenta AFR, Serro AP, Colaço R, Chauhan A. Drug delivery to the eye anterior chamber by intraocular lenses: an in vivo concentration estimation model. Eur J Pharm Biopharm. 2018;133:63–69.</li>
+    <li>ACULAR (ketorolac tromethamine ophthalmic solution) 0.5%, prescribing information. Allergan; 2025.</li>
+    <li>Topete A, Serro AP, Saramago B. Dual drug delivery from intraocular lens material for prophylaxis of endophthalmitis in cataract surgery. Int J Pharm. 2019;558:43–52.</li>
+    <li>Peng CC, Kim J, Chauhan A. Extended delivery of hydrophilic drugs from silicone-hydrogel contact lenses containing vitamin E diffusion barriers. Biomaterials. 2010;31(14):4032–4047.</li>
+    <li>Kleinmann G, et al. Hydrophilic acrylic intraocular lens as a drug-delivery system for fourth-generation fluoroquinolones. J Cataract Refract Surg. 2006;32(10):1717–1721.</li>
     <li>Crank J. The Mathematics of Diffusion. 2nd ed. Oxford: Clarendon Press; 1975.</li>
   </ol>
-  <p class="note">We made the animations with help from AI (Claude Opus 5.5 on high effort and Claude Fable 5.2 on medium effort). The scenes were rendered in Blender, and the drug positions were calculated in Python from our model. Animation 1 is mainly for illustration, while Animation 2 follows the model's numbers.</p>
-</div></section>
+  <p class="note">Animations made with help from AI (Claude Opus 5.5 and Claude Fable 5.2), rendered in Blender, with drug positions from our Python model. Animation 1 is an illustration; Animation 2 follows the model's numbers.</p>
+</div></div></section>
 
 <script>
 window.MathJax={tex:{tags:'none'},svg:{fontCache:'global'}};
