@@ -45,9 +45,14 @@ figcaption{margin-top:10px;color:var(--mute);font-size:14.5px;max-width:760px}
   <h1>Drug release from an intraocular lens: derivation and animations</h1>
   <p>This page goes with our BENG 5020 poster (Team 6: Isabel Anderson, Cassandra Butler, Carson Eaton and C.J. Johnson, Utah State University).</p>
   <nav class="nav" aria-label="Sections">
-    <a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#profiles">Lens profiles</a><a href="#design">Design</a><a href="#limits">Limitations</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
+    <a href="#abstract">Abstract</a><a href="#model">Model</a><a href="#derive">Derivation</a><a href="#edges">Edges</a><a href="#aqueous">Aqueous</a><a href="#steps">Δt and dx</a><a href="#profiles">Lens profiles</a><a href="#design">Design</a><a href="#limits">Limitations</a><a href="#molecular">Molecular view</a><a href="#code">Code</a><a href="#refs">References</a>
   </nav>
 </header>
+
+<section class="band" id="abstract"><div class="col">
+  <h2>Abstract</h2>
+  <p>After cataract surgery, patients use ketorolac eye drops four times a day for two weeks. A drug-loaded intraocular lens (IOL) could release the drug inside the eye instead, but how long it works depends on the drug–lens pair. We modeled release with 1D Fick's law across the lens, coupled to a well-mixed aqueous humor that loses drug through the cornea and fluid turnover, and solved it in Python with explicit finite differences. We varied the effective diffusivity (D<sub>e</sub>), partition coefficient (<i>K</i>), lens thickness (<i>L</i>) and the back-face boundary condition. Against moxifloxacin rabbit data, our model had 13% mean error, compared with 28–54% for the published model. For ketorolac, the hydrophilic acrylic lens (26Y) stayed above the effective level for 6.0 days and the silicone hydrogel lens (DEF50) for 1.2 days, close to the published predictions. Release time scaled with <i>L</i>²/D<sub>e</sub>, while doubling <i>K</i> mainly doubled the early peak. A D<sub>e</sub> about 3× lower than in 26Y would cover the full two weeks of drops.</p>
+</div></section>
 
 <section class="wide" style="padding-bottom:28px">
   <figure>
